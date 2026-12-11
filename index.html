@@ -794,6 +794,140 @@ body.dark-mode .modal .primary{background:#d7e8da!important;color:#102015!import
 body.dark-mode .search button{color:inherit}
 @media(max-width:600px){.admin-top-button{padding:8px 9px;font-size:12px;gap:5px}.admin-top-button svg{width:17px;height:17px}}
 
+
+
+/* FINAL GLOBAL THEME FIX: apply the selected theme to the entire storefront */
+:root{
+ --shop-bg:#ffffff;--shop-surface:#ffffff;--shop-soft:#f5f5f2;
+ --shop-text:#171717;--shop-muted:#707070;--shop-line:#e5e5e2;
+ --shop-control:#ffffff;--shop-accent:#171717;--shop-accent-text:#ffffff;
+}
+body:not(.dark-mode){
+ color:var(--shop-text)!important;background:var(--shop-bg)!important;
+ background-image:none!important;
+}
+body:not(.dark-mode) .top,
+body:not(.dark-mode) .header,
+body:not(.dark-mode) .nav,
+body:not(.dark-mode) .product,
+body:not(.dark-mode) .panel,
+body:not(.dark-mode) .modal .panel,
+body:not(.dark-mode) .mobile-bottom-nav{
+ background-color:var(--shop-surface)!important;color:var(--shop-text)!important;
+}
+body:not(.dark-mode) .heroBox{background:#f3f2ee!important;color:#171717!important}
+body:not(.dark-mode) .hero h1,
+body:not(.dark-mode) .hero h1 span,
+body:not(.dark-mode) .sectionhead h2,
+body:not(.dark-mode) .pbody h3,
+body:not(.dark-mode) .detail-info h1,
+body:not(.dark-mode) .detail-back,
+body:not(.dark-mode) .bottom-item{color:#171717!important}
+body:not(.dark-mode) .hero p,
+body:not(.dark-mode) .sectionhead p,
+body:not(.dark-mode) .desc,
+body:not(.dark-mode) .detail-info p,
+body:not(.dark-mode) footer p{color:#707070!important}
+body:not(.dark-mode) .search,
+body:not(.dark-mode) .filter,
+body:not(.dark-mode) .iconbtn,
+body:not(.dark-mode) .admin-top-button,
+body:not(.dark-mode) .field input,
+body:not(.dark-mode) .field select,
+body:not(.dark-mode) .field textarea,
+body:not(.dark-mode) .detail-back,
+body:not(.dark-mode) .secondary,
+body:not(.dark-mode) .close,
+body:not(.dark-mode) .promo-arrow{
+ background:#fff!important;color:#171717!important;border-color:#e2e2df!important;
+}
+body:not(.dark-mode) .search input{color:#171717!important}
+body:not(.dark-mode) .search input::placeholder{color:#777!important}
+body:not(.dark-mode) .photo,
+body:not(.dark-mode) .detail-main-photo,
+body:not(.dark-mode) .detail-thumbs button,
+body:not(.dark-mode) .photo-thumb{background:#f4f4f1!important;border-color:#e7e7e3!important}
+body:not(.dark-mode) .price{color:#171717!important}
+body:not(.dark-mode) .add,
+body:not(.dark-mode) .primary,
+body:not(.dark-mode) .cta{background:#171717!important;color:#fff!important;border-color:#171717!important}
+body:not(.dark-mode) .filter.active{background:#171717!important;color:#fff!important;border-color:#171717!important}
+body:not(.dark-mode) .features .feature{background:#fafaf8!important;border-color:#e8e8e4!important}
+body:not(.dark-mode) .feature strong{color:#171717!important}
+body:not(.dark-mode) .feature span{color:#707070!important}
+body:not(.dark-mode) footer{background:#f4f4f1!important;color:#171717!important;border-color:#e5e5e2!important}
+body:not(.dark-mode) .tag{background:#fff!important;color:#171717!important}
+body:not(.dark-mode) .heart{background:#fff!important;color:#171717!important}
+body:not(.dark-mode) .photo-thumbs{background:#fff!important}
+body:not(.dark-mode) .promo-card{background:#fff!important;border-color:#e5e5e2!important}
+body:not(.dark-mode) .cartitem{border-color:#e5e5e2!important}
+body:not(.dark-mode) .notice{background:#f8f7f2!important;color:#555!important;border-color:#e8e3d8!important}
+body:not(.dark-mode) .emptymsg{color:#707070!important}
+
+body.dark-mode{
+ color:#f1f4f2!important;background:#0b1110!important;
+ background-image:radial-gradient(ellipse at 50% -10%,#26332c 0%,#0b1110 70%)!important;
+}
+body.dark-mode .top{background:#080d0b!important;color:#e8eee9!important;border-color:#2b3b31!important}
+body.dark-mode .header{background:#101814f5!important;border-color:#2d3b32!important}
+body.dark-mode .nav{background:transparent!important}
+body.dark-mode .nav a,
+body.dark-mode .brand,
+body.dark-mode .sectionhead h2,
+body.dark-mode .pbody h3,
+body.dark-mode .detail-info h1,
+body.dark-mode .detail-back,
+body.dark-mode .bottom-item{color:#f1f4f2!important}
+body.dark-mode .heroBox{background:#151e19!important;color:#f1f4f2!important}
+body.dark-mode .hero h1,
+body.dark-mode .hero h1 span{color:#fff!important}
+body.dark-mode .hero p,
+body.dark-mode .sectionhead p,
+body.dark-mode .desc,
+body.dark-mode .detail-info p,
+body.dark-mode footer p{color:#b6c1ba!important}
+body.dark-mode .search,
+body.dark-mode .filter,
+body.dark-mode .iconbtn,
+body.dark-mode .admin-top-button,
+body.dark-mode .field input,
+body.dark-mode .field select,
+body.dark-mode .field textarea,
+body.dark-mode .detail-back,
+body.dark-mode .secondary,
+body.dark-mode .close,
+body.dark-mode .promo-arrow{
+ background:#17221c!important;color:#f1f4f2!important;border-color:#3b4b40!important;
+}
+body.dark-mode .search input{color:#fff!important}
+body.dark-mode .search input::placeholder{color:#a6b2aa!important}
+body.dark-mode .product,
+body.dark-mode .panel,
+body.dark-mode .modal .panel{background:#111a15!important;color:#f1f4f2!important;border-color:#304036!important}
+body.dark-mode .photo,
+body.dark-mode .detail-main-photo,
+body.dark-mode .detail-thumbs button,
+body.dark-mode .photo-thumb{background:#1b2720!important;border-color:#35463a!important}
+body.dark-mode .price{color:#e2edda!important}
+body.dark-mode .add,
+body.dark-mode .primary,
+body.dark-mode .cta{background:#dce9d3!important;color:#142017!important;border-color:#dce9d3!important}
+body.dark-mode .filter.active{background:#dce9d3!important;color:#142017!important;border-color:#dce9d3!important}
+body.dark-mode .features .feature{background:#141e18!important;border-color:#304036!important}
+body.dark-mode .feature strong{color:#f1f4f2!important}
+body.dark-mode .feature span{color:#b6c1ba!important}
+body.dark-mode footer{background:#080e0b!important;color:#f1f4f2!important;border-color:#304036!important}
+body.dark-mode .tag{background:#18251d!important;color:#f1f4f2!important;border-color:#3b4b40!important}
+body.dark-mode .heart{background:#17221c!important;color:#fff!important;border-color:#3b4b40!important}
+body.dark-mode .photo-thumbs{background:#111a15!important}
+body.dark-mode .promo-card{background:#111a15!important;border-color:#304036!important}
+body.dark-mode .cartitem{border-color:#304036!important}
+body.dark-mode .cartitem button{background:#39221f!important;color:#ffc1b8!important}
+body.dark-mode .notice{background:#20291f!important;color:#e5ecdf!important;border-color:#46553b!important}
+body.dark-mode .emptymsg{color:#b6c1ba!important}
+body.dark-mode .mobile-bottom-nav{background:#101814!important;border-color:#304036!important}
+body.dark-mode:before{opacity:.08!important}
+
 </style>
 </head>
 <body>

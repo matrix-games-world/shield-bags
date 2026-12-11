@@ -1,10 +1,11 @@
-// Firebase web app configuration from the registered Shield Bags web app.
-// Firebase web config is public by design; protect your backend with Security Rules.
+// Firebase web app configuration for SHIELD BAGS STORE.
+// Public web configuration; access is protected by Firebase Security Rules.
 export const firebaseConfig = {
-  apiKey: "AIzaSyD3ZBVpfuTCeTkK4m4SRVo7BrQnMH4QEE",
-  authDomain: "matrix-database-b13f3.firebaseapp.com",
-  projectId: "matrix-database-b13f3",
-  storageBucket: "matrix-database-b13f3.firebasestorage.app",
-  messagingSenderId: "985766054808",
-  appId: "1:985766054808:web:41e4ef0b07880e556b7085"
+  apiKey: "AIzaSyBhmPds_xH8RQe4NWSdnp0orvra0_hZFdI",
+  authDomain: "shield-bags-store.firebaseapp.com",
+  projectId: "shield-bags-store",
+  storageBucket: "shield-bags-store.firebasestorage.app",
+  messagingSenderId: "314038519616",
+  appId: "1:314038519616:web:f998acf82ffaf1ee095ca5",
+  measurementId: "G-ZPFN86MPQ9"
 };

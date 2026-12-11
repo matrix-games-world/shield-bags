@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 650" role="img" aria-label="SHIELD BAGS STORE - three featured bags">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#07131d"/><stop offset=".52" stop-color="#173a30"/><stop offset="1" stop-color="#07131d"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#c6a86b" stop-opacity=".42"/><stop offset="1" stop-color="#c6a86b" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gold" x2="1"><stop stop-color="#d7b66b"/><stop offset="1" stop-color="#f2dfad"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="18"/><feOffset dy="18"/><feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="bag1"><rect x="80" y="155" width="410" height="410" rx="24"/></clipPath>
+ <clipPath id="bag2"><rect x="595" y="155" width="410" height="410" rx="24"/></clipPath>
+ <clipPath id="bag3"><rect x="1110" y="155" width="410" height="410" rx="24"/></clipPath>
+</defs>
+<rect width="1600" height="650" fill="url(#bg)"/>
+<circle cx="800" cy="330" r="520" fill="url(#glow)"/>
+<g fill="none" stroke="#d7b66b" stroke-opacity=".25" stroke-width="3">
+ <circle cx="800" cy="330" r="285"/><circle cx="800" cy="330" r="325" stroke-dasharray="5 18"/>
+ <path d="M0 105H1600M0 590H1600" />
+ <path d="M35 35l80 80m-80 0 80-80M1485 510l80 80m-80 0 80-80"/>
+</g>
+<g fill="#d7b66b" opacity=".75"><circle cx="65" cy="280" r="7"/><circle cx="1530" cy="260" r="8"/><circle cx="540" cy="90" r="5"/><circle cx="1060" cy="590" r="6"/></g>
+<g filter="url(#shadow)">
+ <rect x="80" y="155" width="410" height="410" rx="24" fill="#05090c" stroke="#d7b66b" stroke-opacity=".75" stroke-width="3"/>
+ <image x="80" y="155" width="410" height="410" xlink:href="products/FB_IMG_1792672234943.png" preserveAspectRatio="xMidYMid meet" clip-path="url(#bag1)"/>
+ <rect x="595" y="155" width="410" height="410" rx="24" fill="#05090c" stroke="#d7b66b" stroke-width="4"/>
+ <image x="595" y="155" width="410" height="410" xlink:href="products/FB_IMG_1792672321265.png" preserveAspectRatio="xMidYMid meet" clip-path="url(#bag2)"/>
+ <rect x="1110" y="155" width="410" height="410" rx="24" fill="#05090c" stroke="#d7b66b" stroke-opacity=".75" stroke-width="3"/>
+ <image x="1110" y="155" width="410" height="410" xlink:href="products/FB_IMG_1792672806551.png" preserveAspectRatio="xMidYMid meet" clip-path="url(#bag3)"/>
+</g>
+<rect x="595" y="30" width="410" height="100" rx="18" fill="#07131d" stroke="url(#gold)" stroke-width="2"/>
+<image x="615" y="38" width="82" height="82" xlink:href="shield-logo.png" preserveAspectRatio="xMidYMid meet"/>
+<text x="715" y="82" fill="#fff" font-family="Arial,sans-serif" font-size="35" font-weight="900" letter-spacing="2">SHIELD BAGS</text>
+<text x="800" y="615" fill="#f2dfad" font-family="Arial,sans-serif" font-size="23" font-weight="800" letter-spacing="7" text-anchor="middle">STYLE  •  QUALITY  •  EVERYDAY</text>
+</svg>

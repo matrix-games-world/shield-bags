@@ -677,6 +677,24 @@ body.dark-mode .mobile-bottom-nav{background:rgba(16,21,18,.82)!important}
  .filter{padding:9px 14px!important}
 }
 
+
+/* Shopping cart product thumbnails */
+#cartItems .cartitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border:0!important}
+.cartitem-product{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.cartitem-image{display:block;width:76px;height:82px;flex:0 0 76px;object-fit:contain;object-position:center;background:rgba(128,140,128,.09);border-radius:12px;padding:5px}
+.cartitem-no-image{display:grid;place-items:center;font-size:10px;color:var(--muted);text-align:center}
+.cartitem-details{min-width:0;display:flex;flex-direction:column;gap:7px}
+.cartitem-details strong{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.cartitem-meta{font-size:12px;color:var(--muted);line-height:1.7}
+#cartItems .cartitem>button{flex:0 0 auto;border:0!important;border-radius:999px!important;padding:9px 13px!important;background:rgba(190,75,65,.10)!important;color:#a63c32!important}
+body.dark-mode .cartitem-image{background:rgba(255,255,255,.07)}
+@media(max-width:600px){
+ #cartItems .cartitem{gap:8px}
+ .cartitem-image{width:68px;height:74px;flex-basis:68px}
+ .cartitem-details strong{font-size:13px}
+ #cartItems .cartitem>button{padding:8px 10px!important;font-size:12px!important}
+}
+
 </style>
 </head>
 <body>
@@ -808,7 +826,15 @@ function animateProductToCart(product,sourceButton){
 }
 function toggleWish(id){wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];persist();renderProducts()}
 function openCart(){document.getElementById('cartModal').classList.add('show');renderCart()}
-function renderCart(){let items=cart.map(c=>({...c,p:products.find(p=>p.id===c.id)})).filter(x=>x.p);document.getElementById('cartItems').innerHTML=items.length?items.map(x=>'<div class="cartitem"><div><strong>'+esc(x.p.name)+'</strong><div style="font-size:12px;color:#777;margin-top:5px">الكمية: '+x.qty+' — '+money(x.p.price)+'</div></div><button onclick="removeCart(\''+x.id+'\')">حذف</button></div>').join(''):'<p>السلة فاضية. اختار المنتجات اللي تعجبك.</p>';let total=items.reduce((s,x)=>s+(Number(x.p.price)||0)*x.qty,0);document.getElementById('cartTotal').textContent='الإجمالي التقريبي: '+(items.some(x=>x.p.price==null)?'يُحدد بعد إضافة الأسعار':money(total))}
+function renderCart(){
+ let items=cart.map(c=>({...c,p:products.find(p=>p.id===c.id)})).filter(x=>x.p);
+ document.getElementById('cartItems').innerHTML=items.length?items.map(x=>{
+  const image=(Array.isArray(x.p.images)&&x.p.images.length?x.p.images[0]:x.p.image)||'';
+  return '<div class="cartitem"><div class="cartitem-product">'+(image?'<img class="cartitem-image" src="'+esc(image)+'" alt="'+esc(x.p.name)+'" loading="lazy">':'<div class="cartitem-image cartitem-no-image">صورة غير متاحة</div>')+'<div class="cartitem-details"><strong>'+esc(x.p.name)+'</strong><div class="cartitem-meta">الكمية: '+x.qty+' — '+money(x.p.price)+'</div></div></div><button onclick="removeCart(\\''+x.id+'\\')">حذف</button></div>';
+ }).join(''):'<p>السلة فاضية. اختار المنتجات اللي تعجبك.</p>';
+ let total=items.reduce((s,x)=>s+(Number(x.p.price)||0)*x.qty,0);
+ document.getElementById('cartTotal').textContent='الإجمالي التقريبي: '+(items.some(x=>x.p.price==null)?'يُحدد بعد إضافة الأسعار':money(total));
+}
 function removeCart(id){cart=cart.filter(x=>x.id!==id);persist();renderCart()}
 function checkout(){if(!cart.length){alert('السلة فاضية');return}closeModal('cartModal');document.getElementById('checkoutModal').classList.add('show')}
 document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));const lines=cart.map(c=>{let p=products.find(p=>p.id===c.id);return p?p.name+' × '+c.qty+' — '+money(p.price):''}).filter(Boolean);const msg='طلب جديد من Shield Bags Store\\n\\n'+lines.join('\\n')+'\\n\\nالاسم: '+data.name+'\\nالهاتف: '+data.phone+'\\nالمنطقة: '+data.area+'\\nالعنوان: '+data.address+'\\nالدفع: '+data.payment;window.open('https://wa.me/201000379944?text='+encodeURIComponent(msg),'_blank')});

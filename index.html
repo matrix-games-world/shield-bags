@@ -1177,6 +1177,12 @@ body:not(.dark-mode) .hero-brand-logo{filter:invert(1) contrast(1.12)!important}
 body.dark-mode .hero-brand-logo{filter:none!important}
 @media(max-width:650px){.hero-brand-logo{float:right!important;margin:0 0 7px 0!important}}
 
+
+/* Separate the hero logo from the SHIELD title */
+.heroBox>div:first-child{display:flex!important;flex-direction:column!important;align-items:flex-start!important}
+.hero-brand-logo{float:none!important;align-self:flex-start!important;display:block!important;margin:0 0 20px 0!important;object-position:right center!important}
+@media(max-width:650px){.hero-brand-logo{margin:0 0 14px 0!important}}
+
 </style>
 </head>
 <body>

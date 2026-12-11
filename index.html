@@ -757,8 +757,8 @@ body.dark-mode .admin-toolbar{background:#171c1a;border-color:#34413a}body.dark-
  <div id="adminEditor" class="admin-editor hidden">
  <div class="easy-editor-heading"><div><h3 id="adminEditorTitle">إضافة منتج جديد</h3><p>املأ البيانات دي، وبعدها اضغط حفظ.</p></div><button type="button" class="secondary" onclick="cancelProductEdit()">إغلاق</button></div>
  <form id="productForm"><input type="hidden" name="id">
- <div class="field"><label>1) اسم الشنطة</label><input name="name" required maxlength="120" placeholder="مثال: شنطة ظهر سوداء"></div>
- <div class="row2"><div class="field"><label>2) السعر بالجنيه</label><input name="price" type="number" min="0" required placeholder="مثال: 450"></div><div class="field"><label>3) نوع الشنطة</label><select name="category"><option>مدرسي</option><option>ظهر</option><option>عروض</option></select></div></div>
+ <div class="field"><label>1) اسم الشنطة</label><input name="name" maxlength="120" placeholder="مثال: شنطة ظهر سوداء"></div>
+ <div class="row2"><div class="field"><label>2) السعر بالجنيه</label><input name="price" type="number" min="0" placeholder="مثال: 450"></div><div class="field"><label>3) نوع الشنطة</label><select name="category"><option value="">بدون تصنيف</option><option>مدرسي</option><option>ظهر</option><option>عروض</option></select></div></div>
  <div class="field"><label>4) وصف قصير (اختياري)</label><textarea name="description" rows="2" placeholder="اكتب وصف بسيط للشنطة"></textarea></div>
  <div class="field"><label>5) صورة الشنطة</label><label class="image-pick-button" for="productImageFile">📷 اختار صورة من الموبايل</label><input id="productImageFile" name="imageFile" type="file" accept="image/*"><div class="image-preview-wrap"><img id="productImagePreview" alt="معاينة صورة المنتج"><span id="productImageHint">اختار صورة علشان تظهر هنا</span></div><input name="image" type="hidden"><details class="extra-image-details"><summary>إضافة صور أخرى أو رابط صورة (اختياري)</summary><textarea name="images" rows="2" placeholder="حط رابط صورة إضافية في كل سطر"></textarea></details></div>
  <div class="admin-toolbar-actions"><button class="primary" type="submit">💾 حفظ المنتج</button><button class="secondary" type="button" onclick="cancelProductEdit()">إلغاء</button></div><p class="editor-help">لو اخترت صورة جديدة، استنى لحد ما رفعها يكتمل.</p></form></div>
@@ -997,7 +997,7 @@ document.getElementById('productForm').addEventListener('submit',async e=>{
  const f=Object.fromEntries(new FormData(e.target));const old=products.find(x=>x.id===f.id);const id=f.id||'p'+Date.now();
  let image=f.image.trim()||'';const chosenFile=productImageFile?.files?.[0];if(chosenFile){if(!chosenFile.type.startsWith('image/')){alert('اختار ملف صورة فقط.');return}if(chosenFile.size>8*1024*1024){alert('حجم الصورة كبير. اختار صورة أقل من 8 ميجابايت.');return}try{image=await window.shieldUploadProductImage(chosenFile)}catch(error){alert('ما قدرناش نرفع الصورة: '+(error.message||error)+'\\nتأكد من تفعيل Firebase Storage وقواعده.');return}}const extra=(f.images||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
  const images=[...new Set([...(image?[image]:[]),...extra])].slice(0,10);
- const p={id,name:f.name.trim(),price:Number(f.price),category:f.category,description:f.description||'',tag:f.category,image:image||images[0]||null,images};
+ const p={id,name:(f.name||'').trim(),price:String(f.price||'').trim()===''?null:Number(f.price),category:f.category||'',description:f.description||'',tag:f.category||'',image:image||images[0]||null,images};
  try{await window.shieldSaveProduct(p);let i=products.findIndex(x=>x.id===p.id);if(i>=0)products[i]=p;else products.push(p);persist();renderProducts();renderAdminProducts();cancelProductEdit();alert('تم حفظ المنتج على المتجر بنجاح.')}
  catch(error){alert('ما قدرناش نحفظ المنتج على Firebase: '+(error.message||error))}
 });

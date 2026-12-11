@@ -881,7 +881,7 @@ function removeCart(id){cart=cart.filter(x=>x.id!==id);persist();renderCart()}
 function checkout(){if(!cart.length){alert('السلة فاضية');return}closeModal('cartModal');document.getElementById('checkoutModal').classList.add('show')}
 document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));const lines=cart.map(c=>{let p=products.find(p=>p.id===c.id);return p?p.name+' × '+c.qty+' — '+money(p.price):''}).filter(Boolean);const msg='طلب جديد من Shield Bags Store\\n\\n'+lines.join('\\n')+'\\n\\nالاسم: '+data.name+'\\nالهاتف: '+data.phone+'\\nالمنطقة: '+data.area+'\\nالعنوان: '+data.address+'\\nالدفع: '+data.payment;window.open('https://wa.me/201000379944?text='+encodeURIComponent(msg),'_blank')});
 function openWishlist(){document.getElementById('wishModal').classList.add('show');let list=products.filter(p=>wishlist.includes(p.id));document.getElementById('wishItems').innerHTML=list.length?list.map(p=>'<div class="cartitem"><strong>'+esc(p.name)+'</strong><span>'+money(p.price)+'</span></div>').join(''):'<p>لسه مفيش منتجات في المفضلة.</p>'}
-function openAdmin(){document.getElementById('adminModal').classList.add('show')}
+function openAdmin(){if(admin){const bar=document.getElementById('adminToolbar');bar.classList.toggle('hidden');if(!bar.classList.contains('hidden'))bar.scrollIntoView({behavior:'smooth',block:'start'});return}document.getElementById('adminModal').classList.add('show')}
 async function adminLogin(){
  const status=document.getElementById('adminStatus');
  const button=document.querySelector('#adminModal button[onclick="adminLogin()"]');
@@ -906,6 +906,7 @@ async function adminLogin(){
   show('تعذر تسجيل الدخول: '+message+'\nرمز الخطأ: '+(code||'غير متاح'),'error');
  }finally{if(button){button.disabled=false;button.textContent='تسجيل الدخول'}}
 }
+window.shieldAdminStateChanged=(signedIn,email)=>updateAdminUI(signedIn,email);
 function updateAdminUI(signedIn,email){
  admin=!!signedIn;
  const bar=document.getElementById('adminToolbar');
@@ -919,7 +920,7 @@ function toggleAdminEditor(){const el=document.getElementById('adminEditor');if(
 function startNewProduct(){const form=document.getElementById('productForm');form.reset();form.elements.id.value='';document.getElementById('adminEditorTitle').textContent='إضافة منتج جديد';document.getElementById('adminEditor').classList.remove('hidden');document.getElementById('adminEditor').scrollIntoView({behavior:'smooth',block:'center'});form.elements.name.focus()}
 function cancelProductEdit(){document.getElementById('productForm').reset();document.getElementById('productForm').elements.id.value='';document.getElementById('adminEditor').classList.add('hidden')}
 
-async function adminLogout(){try{await window.shieldAdminLogout();}catch(error){alert('تعذر تسجيل الخروج: '+(error.message||error))}admin=false;updateAdminUI(false);cancelProductEdit();}
+async async function adminLogout(){try{await window.shieldAdminLogout();}catch(error){alert('تعذر تسجيل الخروج: '+(error.message||error))}admin=false;updateAdminUI(false);cancelProductEdit();}
 
 function closeModal(id){document.getElementById(id).classList.remove('show')}
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
@@ -966,7 +967,7 @@ function editProduct(id){
  const pics=Array.isArray(p.images)?p.images:[];f.elements.image.value=p.image||pics[0]||'';f.elements.images.value=pics.filter(src=>src!==(p.image||pics[0])).join('\n');
  document.getElementById('adminEditorTitle').textContent='تعديل المنتج: '+p.name;document.getElementById('adminEditor').classList.remove('hidden');document.getElementById('adminEditor').scrollIntoView({behavior:'smooth',block:'center'});
 }
-async function deleteProduct(id){if(!admin)return;if(confirm('متأكد إنك عايز تحذف المنتج من الموقع؟')){try{await window.shieldDeleteProduct(id);products=products.filter(p=>p.id!==id);persist();renderProducts();renderAdminProducts()}catch(error){alert('ما قدرناش نحذف المنتج: '+(error.message||error))}}}
+async function deleteProduct(id){if(!admin)return;if(confirm('متأكد إنك عايز تحذف المنتج من الموقع؟')){try{await window.shieldDeleteProduct(id);products=products.filter(p=>p.id!==id);persist();renderProducts()}catch(error){alert('ما قدرناش نحذف المنتج: '+(error.message||error))}}}
 
 const promoItems=[
  {src:'assets/promos/offer-50-percent.svg',alt:'عرض خصم 50 بالمئة على الشنط',url:'https://wa.me/201000379944?text=أريد الاستفسار عن عرض 50%25'},

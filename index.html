@@ -1170,6 +1170,13 @@ body:not(.dark-mode) .add,body:not(.dark-mode) .primary,body:not(.dark-mode) .ct
 body:not(.dark-mode) footer{background:#e7e7e3!important;color:#080808!important}
 body:not(.dark-mode) footer p{color:#080808!important}
 
+
+/* Keep the hero logo aligned to the right; invert its artwork on the light theme */
+.hero-brand-logo{float:right!important;margin:0 0 12px 0!important;object-position:right center!important}
+body:not(.dark-mode) .hero-brand-logo{filter:invert(1) contrast(1.12)!important}
+body.dark-mode .hero-brand-logo{filter:none!important}
+@media(max-width:650px){.hero-brand-logo{float:right!important;margin:0 0 7px 0!important}}
+
 </style>
 </head>
 <body>

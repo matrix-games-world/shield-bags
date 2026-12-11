@@ -7,6 +7,7 @@ import {
   browserLocalPersistence,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
 import {
   collection,
   getFirestore,
@@ -32,6 +33,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+const storage = getStorage(app);
 const productsRef = collection(db, "products");
 let currentAdmin = null;
 let cloudCatalogLoaded = false;
@@ -77,6 +79,14 @@ window.shieldAdminLogout = async () => {
   await signOut(auth);
   currentAdmin = null;
   notifyAdminState(null);
+};
+
+window.shieldUploadProductImage = async (file) => {
+  if (!currentAdmin) throw new Error("سجّل دخول الأدمن أولًا.");
+  const safeName = String(file.name || "bag-image").replace(/[^a-zA-Z0-9._-]/g, "_");
+  const target = storageRef(storage, "products/" + Date.now() + "-" + safeName);
+  await uploadBytes(target, file, { contentType: file.type || "image/jpeg" });
+  return await getDownloadURL(target);
 };
 
 window.shieldSaveProduct = async (product) => {

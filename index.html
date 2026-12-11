@@ -1144,6 +1144,26 @@ body:not(.dark-mode) input:focus-visible{outline:2px solid #b5beb8!important;out
 }
 @media(prefers-reduced-motion:reduce){.heroArt{transition:none!important}}
 
+
+/* Final light-mode typography: deep black, strong and readable */
+body:not(.dark-mode){color:#080808!important;background:#f5f5f3!important}
+body:not(.dark-mode) :is(h1,h2,h3,h4,p,a,label,span,strong,small,button,input,select,textarea,.desc,.sectionhead p,.nav a,.brand,.brandtext,.field label,.emptymsg,.feature span,.feature strong,.price,.tag,.adminlink){color:#080808!important;font-weight:800!important}
+body:not(.dark-mode) :is(.header,.product,.feature,.panel,.search,.filter,.iconbtn,.field input,.field select,.field textarea){border-color:#d0d0cc!important}
+body:not(.dark-mode) .search{background:#fff!important}
+body:not(.dark-mode) .product,body:not(.dark-mode) .feature,body:not(.dark-mode) .panel{background:#fff!important}
+body:not(.dark-mode) .filter{background:#ededeb!important}
+body:not(.dark-mode) .filter.active{background:#deded9!important;border-color:#777!important}
+body:not(.dark-mode) .iconbtn,body:not(.dark-mode) .secondary,body:not(.dark-mode) .close{background:#ededeb!important}
+body:not(.dark-mode) .add,body:not(.dark-mode) .primary,body:not(.dark-mode) .cta{background:#deded9!important;color:#080808!important;border:1px solid #777!important}
+body:not(.dark-mode) footer{background:#e7e7e3!important;color:#080808!important}
+body:not(.dark-mode) footer p{color:#080808!important}
+.shield-hero-art{width:100%;max-width:none;margin:0 auto;filter:none!important;opacity:1;position:relative;z-index:4}
+.shield-hero-banner{display:block;width:100%;height:auto;max-height:560px;object-fit:cover;border-radius:0}
+.hero:has(.shield-hero-banner){max-width:none;margin:0;padding:0}
+@media(max-width:600px){
+ .shield-hero-banner{width:100%;height:auto;min-height:0;max-height:none;object-fit:contain}
+ .shield-hero-art{width:100%;margin:0}
+}
 </style>
 </head>
 <body>
@@ -1167,7 +1187,7 @@ body:not(.dark-mode) input:focus-visible{outline:2px solid #b5beb8!important;out
 </section>
 
 <main id="homeView">
-<section class="hero"><div class="heroBox"><div><div class="eyebrow">SHIELD</div><h1><span>B A G S&nbsp; S T O R E</span></h1><p>STYLE&nbsp; • &nbsp;QUALITY&nbsp; • &nbsp;EVERYDAY</p><a href="#products" class="cta">تسوق المنتجات ←</a></div><div class="heroArt" aria-label="صور شنط حقيقية من المتجر"><div class="bag-showcase"><img src="assets/products/FB_IMG_1792672234943.png" alt="شنطة أطفال باستيل"><img src="assets/products/FB_IMG_1792672321265.png" alt="شنطة أطفال سبايدرمان"><img src="assets/products/FB_IMG_1792672806551.png" alt="شنطة ظهر زيتوني"></div><small>صور حقيقية من منتجات SHIELD BAGS STORE</small></div></div></section>
+<section class="hero" id="home"><div class="heroArt shield-hero-art" aria-label="SHIELD BAGS STORE - ثلاث شنط من منتجاتنا"><img class="shield-hero-banner" src="assets/shield-hero.svg" alt="SHIELD BAGS STORE - ثلاث شنط بأحجام واضحة مع اللوجو"></div></section>
 <section class="wrap" id="promotions"><div class="sectionhead"><div><h2>عروض المتجر</h2><p>تابع عروض SHIELD BAGS STORE</p></div></div><div class="promo-carousel"><button class="promo-arrow promo-prev" type="button" onclick="changePromo(-1)" aria-label="العرض السابق">‹</button><a class="promo-card" id="promoSlide" href="https://wa.me/201000379944?text=أريد الاستفسار عن عرض 50%25" target="_blank" rel="noopener"><img id="promoImage" src="assets/promos/offer-50-percent.svg" alt="عرض خصم 50 بالمئة على الشنط"></a><button class="promo-arrow promo-next" type="button" onclick="changePromo(1)" aria-label="العرض التالي">›</button><div class="promo-dots" id="promoDots"><button class="active" onclick="showPromo(0)" aria-label="العرض الأول"></button><button onclick="showPromo(1)" aria-label="العرض الثاني"></button></div></div></section>
 <section class="wrap" id="products"><div class="sectionhead"><div><h2>تسوّق الشنط</h2><p>اكتشف موديلات SHIELD BAGS STORE</p></div><span id="resultCount" style="font-size:12px;color:var(--muted)"></span></div>
 <div class="filters"><button class="filter active" onclick="setCategory('الكل',this)">كل المنتجات</button><button class="filter" onclick="setCategory('مدرسي',this)">شنط مدرسية</button><button class="filter" onclick="setCategory('ظهر',this)">شنط ظهر</button><button class="filter" onclick="document.getElementById('promotions').scrollIntoView({behavior:'smooth'})">العروض</button></div>

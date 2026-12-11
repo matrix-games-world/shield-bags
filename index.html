@@ -803,10 +803,14 @@ function readSavedData(key,fallback){
   }
 }
 const savedProducts=readSavedData('shieldProducts',null);
-let products=Array.isArray(savedProducts)?savedProducts:[];
-for(const seed of seedProducts){if(!products.some(p=>p&&p.id===seed.id))products.push(seed)}
-let cart=readSavedData('shieldCart',[]);if(!Array.isArray(cart))cart=[];
-let wishlist=readSavedData('shieldWishlist',[]);if(!Array.isArray(wishlist))wishlist=[];
+let products=Array.isArray(savedProducts)?savedProducts.filter(p=>p&&typeof p==='object'&&!Array.isArray(p)&&typeof p.id==='string'):[];
+for(const seed of seedProducts){if(!products.some(p=>p.id===seed.id))products.push(seed)}
+let cart=readSavedData('shieldCart',[]);
+if(!Array.isArray(cart))cart=[];
+cart=cart.filter(x=>x&&typeof x==='object'&&typeof x.id==='string'&&Number.isFinite(Number(x.qty))&&Number(x.qty)>0);
+let wishlist=readSavedData('shieldWishlist',[]);
+if(!Array.isArray(wishlist))wishlist=[];
+wishlist=wishlist.filter(x=>typeof x==='string');
 let category='الكل',admin=false;
 const money=n=>n===null||n===''||n===undefined?'السعر يُحدد قريبًا':Number(n).toLocaleString('ar-EG')+' ج.م';
 function persist(){localStorage.setItem('shieldProducts',JSON.stringify(products));localStorage.setItem('shieldCart',JSON.stringify(cart));localStorage.setItem('shieldWishlist',JSON.stringify(wishlist));updateCounts()}

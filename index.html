@@ -1183,6 +1183,82 @@ body.dark-mode .hero-brand-logo{filter:none!important}
 .hero-brand-logo{float:none!important;align-self:flex-start!important;display:block!important;margin:0 0 20px 0!important;object-position:right center!important}
 @media(max-width:650px){.hero-brand-logo{margin:0 0 14px 0!important}}
 
+
+/* Centered hero composition: logo, title and message aligned as one group */
+.heroBox>div:first-child{
+  width:100%!important;max-width:none!important;align-self:start!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:flex-start!important;text-align:center!important;
+  direction:ltr!important;grid-column:1/-1!important;grid-row:1!important;
+  z-index:6!important;padding:0!important;
+}
+.hero-brand-logo{
+  width:clamp(88px,10vw,126px)!important;height:clamp(70px,8vw,104px)!important;
+  display:block!important;align-self:center!important;object-fit:contain!important;
+  object-position:center!important;margin:0 auto 13px!important;float:none!important;
+}
+.heroBox .eyebrow,.heroBox h1,.heroBox h1 span,.heroBox p{
+  width:100%!important;text-align:center!important;color:#111!important;
+}
+.heroBox .eyebrow{margin:0!important;letter-spacing:3px!important}
+.heroBox h1{margin:7px 0!important;line-height:1.2!important}
+.heroBox p{margin:5px auto 8px!important}
+.heroBox .cta{align-self:center!important;margin:8px auto 0!important}
+.heroBox{
+  background-color:#e9e7e1!important;
+  background-image:
+    radial-gradient(circle at 12% 22%,#ffffff9c 0 2px,transparent 3px),
+    radial-gradient(circle at 85% 18%,#ffffffa8 0 3px,transparent 4px),
+    radial-gradient(circle at 18% 78%,#b8b3a766 0 2px,transparent 3px),
+    radial-gradient(circle at 90% 76%,#b8b3a766 0 2px,transparent 3px),
+    repeating-linear-gradient(135deg,transparent 0 34px,#8d8a8212 35px 36px,transparent 37px 70px),
+    radial-gradient(ellipse at 50% 12%,#ffffff 0%,#e9e7e1 72%)!important;
+}
+.heroBox:before{
+  background-image:
+    radial-gradient(ellipse at center,transparent 42%,#77736b1b 43%,transparent 44%),
+    repeating-linear-gradient(45deg,transparent 0 46px,#77736b13 47px 48px,transparent 49px 92px)!important;
+  background-position:center!important;background-size:100% 100%!important;
+  opacity:1!important;filter:none!important;
+}
+.heroArt{z-index:4!important}
+.bag-showcase{
+  justify-content:center!important;gap:0!important;
+  padding:0 1vw!important;overflow:visible!important;
+}
+.bag-showcase img{
+  flex:0 1 38%!important;width:38%!important;height:96%!important;
+  max-height:none!important;object-fit:contain!important;
+  object-position:center bottom!important;
+}
+.bag-showcase img:nth-child(1){transform:translateX(5%) scale(1.12)!important}
+.bag-showcase img:nth-child(2){transform:translateY(-7%) scale(1.22)!important}
+.bag-showcase img:nth-child(3){transform:translateX(-5%) scale(1.12)!important}
+@media(max-width:700px){
+ .heroBox>div:first-child{grid-column:1!important;grid-row:1!important}
+ .hero-brand-logo{width:82px!important;height:68px!important;margin-bottom:9px!important}
+ .heroBox h1{font-size:clamp(25px,7vw,32px)!important}
+ .heroBox p{font-size:12px!important}
+ .bag-showcase{height:clamp(230px,68vw,310px)!important;min-height:0!important}
+ .bag-showcase img{flex:0 1 39%!important;width:39%!important;height:100%!important}
+ .bag-showcase img:nth-child(1){transform:translateX(4%) scale(1.14)!important}
+ .bag-showcase img:nth-child(2){transform:translateY(-6%) scale(1.2)!important}
+ .bag-showcase img:nth-child(3){transform:translateX(-4%) scale(1.14)!important}
+}
+body.dark-mode .heroBox{
+ background-color:#222a29!important;
+ background-image:
+  radial-gradient(circle at 12% 22%,#ffffff20 0 2px,transparent 3px),
+  radial-gradient(circle at 85% 18%,#ffffff24 0 3px,transparent 4px),
+  repeating-linear-gradient(135deg,transparent 0 34px,#ffffff0b 35px 36px,transparent 37px 70px),
+  radial-gradient(ellipse at 50% 12%,#46504e 0%,#1a2221 72%)!important;
+}
+body.dark-mode .heroBox:before{opacity:.65!important}
+body.dark-mode .heroBox .eyebrow,
+body.dark-mode .heroBox h1,body.dark-mode .heroBox h1 span,
+body.dark-mode .heroBox p{color:#f5f5f1!important}
+body.dark-mode .hero-brand-logo{filter:none!important}
+
 </style>
 </head>
 <body>

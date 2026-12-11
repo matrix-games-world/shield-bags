@@ -993,8 +993,8 @@ function updateAdminUI(signedIn,email){
  const bar=document.getElementById('adminToolbar');
  if(bar)bar.classList.toggle('hidden',!admin);
  const top=document.querySelector('.admin-top-button');
- if(top){top.innerHTML=admin?'<span class="admin-online-dot"></span><span>الأدمن: '+esc(email||'besho123')+'</span>':'<span>دخول الإدارة</span>';top.title=admin?'إظهار أو إخفاء أدوات الإدارة':'دخول الأدمن';}
- const identity=document.getElementById('adminIdentity');if(identity)identity.textContent=email||'besho123';
+ if(top){top.innerHTML='<span>دخول الإدارة</span>';top.title=admin?'إظهار أو إخفاء أدوات الإدارة':'دخول الأدمن';}
+ const identity=document.getElementById('adminIdentity');if(identity)identity.textContent='حساب الأدمن';
  if(admin){renderProducts();renderAdminProducts();}
 }
 function toggleAdminEditor(){const el=document.getElementById('adminEditor');if(el){el.classList.toggle('hidden');if(!el.classList.contains('hidden'))el.scrollIntoView({behavior:'smooth',block:'center'})}}

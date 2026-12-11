@@ -725,6 +725,8 @@ body.dark-mode .cartitem-image{background:transparent!important}
 @media(max-width:600px){.admin-toolbar{margin:10px;padding:12px}.admin-toolbar-head{align-items:flex-start}.admin-toolbar-actions{width:100%}.admin-toolbar-actions button{flex:1 1 auto}.admin-card-edit{width:38px;height:38px;top:8px;right:8px}}
 body.dark-mode .admin-toolbar{background:#171c1a;border-color:#34413a}body.dark-mode .admin-editor{background:#111614;border-color:#34413a}
 
+
+.admin-editor{background:#f7f7f5!important;color:#171717!important;padding:18px!important}.admin-editor h3,.admin-editor p,.admin-editor label,.admin-editor summary{color:#171717!important}.admin-editor .easy-editor-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.admin-editor .easy-editor-heading h3{margin:0 0 5px;font-size:20px}.admin-editor .easy-editor-heading p,.admin-editor .editor-help{margin:0;color:#666!important;font-size:13px;line-height:1.7}.admin-editor .field{margin:14px 0;gap:8px}.admin-editor .field label{font-size:15px;font-weight:700}.admin-editor .field input:not([type=file]),.admin-editor .field select,.admin-editor .field textarea{background:#fff!important;color:#171717!important;border:1px solid #c9cfca!important;border-radius:12px!important;min-height:48px;padding:12px!important;font-size:16px!important;box-sizing:border-box}.admin-editor .field textarea{min-height:72px}.admin-editor #productImageFile{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.admin-editor .image-pick-button{display:flex;align-items:center;justify-content:center;min-height:54px;border:2px dashed #8c9b8e;border-radius:12px;background:#fff;color:#1b3924!important;font-size:16px!important;cursor:pointer}.admin-editor .image-preview-wrap{min-height:90px;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;padding:10px;border:1px solid #d9ded9;border-radius:12px;background:#fff;color:#777}.admin-editor #productImagePreview{display:none;max-width:130px;max-height:130px;object-fit:contain}.admin-editor .extra-image-details{margin:12px 0;padding:10px;border:1px solid #d5d9d5;border-radius:10px;background:#fff}.admin-editor .extra-image-details summary{cursor:pointer;font-weight:700}.admin-editor .admin-toolbar-actions{margin-top:14px}.admin-editor .admin-toolbar-actions button{min-height:48px;flex:1}@media(max-width:600px){.admin-editor{padding:13px!important}.admin-editor .row2{grid-template-columns:1fr 1fr;gap:8px}.admin-editor .easy-editor-heading{align-items:flex-start}.admin-editor .field label{font-size:14px}}body.dark-mode .admin-editor{background:#f7f7f5!important;color:#171717!important}
 </style>
 </head>
 <body>
@@ -736,15 +738,14 @@ body.dark-mode .admin-toolbar{background:#171c1a;border-color:#34413a}body.dark-
 </div><nav class="nav"><a href="#home" onclick="showHome()">الرئيسية</a><a href="#products">كل المنتجات</a><a href="#products" onclick="setCategory('مدرسي')">شنط مدرسية</a><a href="#products" onclick="setCategory('ظهر')">شنط ظهر</a><a href="#benefits">مميزاتنا</a><a href="#contact">تواصل معنا</a></nav></header>
 <section id="adminToolbar" class="admin-toolbar hidden" aria-live="polite">
  <div class="admin-toolbar-head"><div class="admin-session"><span class="admin-online-dot"></span><div><strong>أنت مسجل دخول كأدمن</strong><small id="adminIdentity">besho123</small></div></div><div class="admin-toolbar-actions"><button type="button" class="primary" onclick="startNewProduct()">＋ إضافة منتج</button><button type="button" class="secondary" onclick="toggleAdminEditor()">إظهار / إخفاء المحرر</button><button type="button" class="secondary" onclick="adminLogout()">تسجيل خروج</button></div></div>
- <div id="adminEditor" class="admin-editor hidden"><h3 id="adminEditorTitle">إضافة منتج جديد</h3>
+ <div id="adminEditor" class="admin-editor hidden">
+ <div class="easy-editor-heading"><div><h3 id="adminEditorTitle">إضافة منتج جديد</h3><p>املأ البيانات دي، وبعدها اضغط حفظ.</p></div><button type="button" class="secondary" onclick="cancelProductEdit()">إغلاق</button></div>
  <form id="productForm"><input type="hidden" name="id">
- <div class="field"><label>اسم المنتج</label><input name="name" required maxlength="120"></div>
- <div class="row2"><div class="field"><label>السعر بالجنيه</label><input name="price" type="number" min="0" required></div><div class="field"><label>التصنيف</label><select name="category"><option>مدرسي</option><option>ظهر</option><option>عروض</option></select></div></div>
- <div class="field"><label>وصف المنتج</label><textarea name="description"></textarea></div>
- <div class="field"><label>رابط الصورة الرئيسية</label><input name="image" type="text" placeholder="رابط https://... أو مسار assets/..."></div>
- <div class="field"><label>صور إضافية (رابط أو مسار في كل سطر)</label><textarea name="images" rows="3" placeholder="https://..."></textarea></div>
- <div class="admin-toolbar-actions"><button class="primary" type="submit">حفظ المنتج</button><button class="secondary" type="button" onclick="cancelProductEdit()">إلغاء</button></div></form></div>
-</section>
+ <div class="field"><label>1) اسم الشنطة</label><input name="name" required maxlength="120" placeholder="مثال: شنطة ظهر سوداء"></div>
+ <div class="row2"><div class="field"><label>2) السعر بالجنيه</label><input name="price" type="number" min="0" required placeholder="مثال: 450"></div><div class="field"><label>3) نوع الشنطة</label><select name="category"><option>مدرسي</option><option>ظهر</option><option>عروض</option></select></div></div>
+ <div class="field"><label>4) وصف قصير (اختياري)</label><textarea name="description" rows="2" placeholder="اكتب وصف بسيط للشنطة"></textarea></div>
+ <div class="field"><label>5) صورة الشنطة</label><label class="image-pick-button" for="productImageFile">📷 اختار صورة من الموبايل</label><input id="productImageFile" name="imageFile" type="file" accept="image/*"><div class="image-preview-wrap"><img id="productImagePreview" alt="معاينة صورة المنتج"><span id="productImageHint">اختار صورة علشان تظهر هنا</span></div><input name="image" type="hidden"><details class="extra-image-details"><summary>إضافة صور أخرى أو رابط صورة (اختياري)</summary><textarea name="images" rows="2" placeholder="حط رابط صورة إضافية في كل سطر"></textarea></details></div>
+ <div class="admin-toolbar-actions"><button class="primary" type="submit">💾 حفظ المنتج</button><button class="secondary" type="button" onclick="cancelProductEdit()">إلغاء</button></div><p class="editor-help">لو اخترت صورة جديدة، استنى لحد ما رفعها يكتمل.</p></form></div></section>
 
 <main id="homeView">
 <section class="hero"><div class="heroBox"><div><div class="eyebrow">SHIELD</div><h1><span>B A G S&nbsp; S T O R E</span></h1><p>STYLE&nbsp; • &nbsp;QUALITY&nbsp; • &nbsp;EVERYDAY</p><a href="#products" class="cta">تسوق المنتجات ←</a></div><div class="heroArt" aria-label="صور شنط حقيقية من المتجر"><div class="bag-showcase"><img src="assets/products/FB_IMG_1792672234943.png" alt="شنطة أطفال باستيل"><img src="assets/products/FB_IMG_1792672321265.png" alt="شنطة أطفال سبايدرمان"><img src="assets/products/FB_IMG_1792672806551.png" alt="شنطة ظهر زيتوني"></div><small>صور حقيقية من منتجات SHIELD BAGS STORE</small></div></div></section>
@@ -917,8 +918,8 @@ function updateAdminUI(signedIn,email){
  if(admin)renderProducts();
 }
 function toggleAdminEditor(){const el=document.getElementById('adminEditor');if(el){el.classList.toggle('hidden');if(!el.classList.contains('hidden'))el.scrollIntoView({behavior:'smooth',block:'center'})}}
-function startNewProduct(){const form=document.getElementById('productForm');form.reset();form.elements.id.value='';document.getElementById('adminEditorTitle').textContent='إضافة منتج جديد';document.getElementById('adminEditor').classList.remove('hidden');document.getElementById('adminEditor').scrollIntoView({behavior:'smooth',block:'center'});form.elements.name.focus()}
-function cancelProductEdit(){document.getElementById('productForm').reset();document.getElementById('productForm').elements.id.value='';document.getElementById('adminEditor').classList.add('hidden')}
+function startNewProduct(){const form=document.getElementById('productForm');form.reset();form.elements.id.value='';showProductImagePreview('');document.getElementById('adminEditorTitle').textContent='إضافة منتج جديد';document.getElementById('adminEditor').classList.remove('hidden');document.getElementById('adminEditor').scrollIntoView({behavior:'smooth',block:'center'});form.elements.name.focus()}
+function cancelProductEdit(){document.getElementById('productForm').reset();document.getElementById('productForm').elements.id.value='';showProductImagePreview('');document.getElementById('adminEditor').classList.add('hidden')}
 
 async function adminLogout(){try{await window.shieldAdminLogout();}catch(error){alert('تعذر تسجيل الخروج: '+(error.message||error))}admin=false;updateAdminUI(false);cancelProductEdit();}
 
@@ -951,10 +952,15 @@ window.addEventListener('pageshow',()=>{
 });
 setTimeout(()=>{if(looksLikeEmail(productSearchInput.value)){productSearchInput.value='';renderProducts()}syncClearSearchButton()},150);
 setTimeout(()=>{if(looksLikeEmail(productSearchInput.value)){productSearchInput.value='';renderProducts()}syncClearSearchButton()},900);
+const productImageFile=document.getElementById('productImageFile');
+const productImagePreview=document.getElementById('productImagePreview');
+const productImageHint=document.getElementById('productImageHint');
+function showProductImagePreview(src){if(src){productImagePreview.src=src;productImagePreview.style.display='block';productImageHint.style.display='none'}else{productImagePreview.removeAttribute('src');productImagePreview.style.display='none';productImageHint.style.display='block'}}
+productImageFile?.addEventListener('change',()=>{const file=productImageFile.files?.[0];if(file)showProductImagePreview(URL.createObjectURL(file))});
 document.getElementById('productForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!admin){alert('سجّل دخول الأدمن أولًا.');return}
  const f=Object.fromEntries(new FormData(e.target));const old=products.find(x=>x.id===f.id);const id=f.id||'p'+Date.now();
- const image=f.image.trim()||'';const extra=(f.images||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ let image=f.image.trim()||'';const chosenFile=productImageFile?.files?.[0];if(chosenFile){if(!chosenFile.type.startsWith('image/')){alert('اختار ملف صورة فقط.');return}if(chosenFile.size>8*1024*1024){alert('حجم الصورة كبير. اختار صورة أقل من 8 ميجابايت.');return}try{image=await window.shieldUploadProductImage(chosenFile)}catch(error){alert('ما قدرناش نرفع الصورة: '+(error.message||error)+'\\nتأكد من تفعيل Firebase Storage وقواعده.');return}}const extra=(f.images||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
  const images=[...new Set([...(image?[image]:[]),...extra])].slice(0,10);
  const p={id,name:f.name.trim(),price:Number(f.price),category:f.category,description:f.description||'',tag:f.category,image:image||images[0]||null,images};
  try{await window.shieldSaveProduct(p);let i=products.findIndex(x=>x.id===p.id);if(i>=0)products[i]=p;else products.push(p);persist();renderProducts();cancelProductEdit();alert('تم حفظ المنتج على المتجر بنجاح.')}
@@ -964,7 +970,7 @@ function renderAdminProducts(){document.getElementById('adminProducts').innerHTM
 function editProduct(id){
  let p=products.find(x=>x.id===id);if(!p)return;let f=document.getElementById('productForm');
  f.reset();f.elements.id.value=p.id;f.elements.name.value=p.name||'';f.elements.price.value=p.price??'';f.elements.category.value=p.category||'مدرسي';f.elements.description.value=p.description||'';
- const pics=Array.isArray(p.images)?p.images:[];f.elements.image.value=p.image||pics[0]||'';f.elements.images.value=pics.filter(src=>src!==(p.image||pics[0])).join('\n');
+ const pics=Array.isArray(p.images)?p.images:[];f.elements.image.value=p.image||pics[0]||'';f.elements.images.value=pics.filter(src=>src!==(p.image||pics[0])).join('\n');showProductImagePreview(f.elements.image.value);
  document.getElementById('adminEditorTitle').textContent='تعديل المنتج: '+p.name;document.getElementById('adminEditor').classList.remove('hidden');document.getElementById('adminEditor').scrollIntoView({behavior:'smooth',block:'center'});
 }
 async function deleteProduct(id){if(!admin)return;if(confirm('متأكد إنك عايز تحذف المنتج من الموقع؟')){try{await window.shieldDeleteProduct(id);products=products.filter(p=>p.id!==id);persist();renderProducts()}catch(error){alert('ما قدرناش نحذف المنتج: '+(error.message||error))}}}

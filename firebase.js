@@ -12,6 +12,7 @@ import {
   getDoc,
   getDocs,
   onSnapshot,
+  onAuthStateChanged,
   setDoc
 } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
@@ -21,6 +22,28 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const productsRef = collection(db, "products");
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    currentAdmin = null;
+    window.shieldAdminStateChanged?.(false, null);
+    return;
+  }
+  try {
+    const marker = await getDoc(doc(db, "admins", user.uid));
+    if (marker.exists() && marker.data()?.role === "admin") {
+      currentAdmin = user;
+      window.shieldAdminStateChanged?.(true, user.email || "besho123");
+    } else {
+      currentAdmin = null;
+      window.shieldAdminStateChanged?.(false, null);
+    }
+  } catch (error) {
+    console.error("Could not restore admin session:", error);
+    currentAdmin = null;
+    window.shieldAdminStateChanged?.(false, null);
+  }
+});
+
 let currentAdmin = null;
 let cloudCatalogLoaded = false;
 
@@ -72,12 +95,14 @@ window.shieldAdminLogin = async (username, password) => {
   // Do not upload the entire starter catalog during sign-in. That made login wait
   // on many Firestore writes and could leave the button stuck on a saving message.
   currentAdmin = credential.user;
+  window.shieldAdminStateChanged?.(true, credential.user.email || normalizedUsername);
   return credential.user;
 };
 
 window.shieldAdminLogout = async () => {
   currentAdmin = null;
   await signOut(auth);
+  window.shieldAdminStateChanged?.(false, null);
 };
 
 window.shieldSaveProduct = async (product) => {

@@ -791,10 +791,23 @@ const seedProducts=[
 {id:'daily-neutral',name:'شنطة ظهر يومية بدرجات البيج والرمادي',price:null,category:'ظهر',tag:'شنط ظهر',description:'شنطة ظهر يومية بلون محايد. اختار الصورة لمشاهدة الألوان والزوايا المتاحة.',images:['assets/products/FB_IMG_1792672802220.png','assets/products/FB_IMG_1792672812749.png','assets/products/FB_IMG_1792672815118.png']},
 {id:'olive-backpack',name:'شنطة ظهر بلون زيتوني',price:null,category:'ظهر',tag:'شنط ظهر',description:'شنطة ظهر زيتونية مع صور إضافية للموديل.',images:['assets/products/FB_IMG_1792672806551.png']}
 ];
-const savedProducts=JSON.parse(localStorage.getItem('shieldProducts')||'null');
+function readSavedData(key,fallback){
+  try{
+    const raw=localStorage.getItem(key);
+    if(raw===null||raw==='')return fallback;
+    const value=JSON.parse(raw);
+    return value;
+  }catch(error){
+    console.warn('Saved store data could not be read:',key,error);
+    return fallback;
+  }
+}
+const savedProducts=readSavedData('shieldProducts',null);
 let products=Array.isArray(savedProducts)?savedProducts:[];
-for(const seed of seedProducts){if(!products.some(p=>p.id===seed.id))products.push(seed)}
-let cart=JSON.parse(localStorage.getItem('shieldCart')||'[]'),wishlist=JSON.parse(localStorage.getItem('shieldWishlist')||'[]'),category='الكل',admin=false;
+for(const seed of seedProducts){if(!products.some(p=>p&&p.id===seed.id))products.push(seed)}
+let cart=readSavedData('shieldCart',[]);if(!Array.isArray(cart))cart=[];
+let wishlist=readSavedData('shieldWishlist',[]);if(!Array.isArray(wishlist))wishlist=[];
+let category='الكل',admin=false;
 const money=n=>n===null||n===''||n===undefined?'السعر يُحدد قريبًا':Number(n).toLocaleString('ar-EG')+' ج.م';
 function persist(){localStorage.setItem('shieldProducts',JSON.stringify(products));localStorage.setItem('shieldCart',JSON.stringify(cart));localStorage.setItem('shieldWishlist',JSON.stringify(wishlist));updateCounts()}
 window.shieldGetProducts=()=>products;

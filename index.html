@@ -1127,10 +1127,10 @@ body:not(.dark-mode) input:focus-visible{outline:2px solid #b5beb8!important;out
 /* Edge-to-edge three-bag hero with a slow scroll fade */
 .hero{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden}
 .heroBox{width:100%!important;max-width:none!important;min-height:clamp(520px,62vw,720px)!important;padding:145px max(calc((100vw - 1350px)/2),6vw) 55px!important;position:relative!important;overflow:hidden!important;isolation:isolate}
-.heroBox>div:first-child{position:relative!important;z-index:3!important}
-.heroArt{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:1!important;display:flex!important;justify-content:center!important;align-items:stretch!important;pointer-events:none!important;opacity:var(--bags-hero-opacity,1);transform:translateY(var(--bags-hero-shift,0px));transition:opacity .08s linear}
+.heroBox>div:first-child{position:relative!important;z-index:5!important}
+.heroArt{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:4!important;display:flex!important;justify-content:center!important;align-items:stretch!important;pointer-events:none!important;opacity:var(--bags-hero-opacity,1);transform:translateY(var(--bags-hero-shift,0px));transition:opacity .12s linear;visibility:visible!important}
 .bag-showcase{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;display:flex!important;align-items:flex-end!important;justify-content:space-evenly!important;gap:0!important;padding:0 1.5vw!important;filter:drop-shadow(0 22px 20px #0008)!important}
-.bag-showcase img{width:31%!important;height:88%!important;max-height:610px!important;object-fit:contain!important;object-position:center bottom!important;padding:0!important;filter:drop-shadow(0 15px 14px #0009)!important}
+.bag-showcase img{display:block!important;visibility:visible!important;opacity:1!important;flex:0 1 31%!important;width:31%!important;height:88%!important;max-height:610px!important;object-fit:contain!important;object-position:center bottom!important;padding:0!important;filter:drop-shadow(0 15px 14px #0009)!important}
 .bag-showcase img:nth-child(2){transform:translateY(-5%) scale(1.08)!important}
 .heroArt small{display:none!important}
 .heroBox:after{z-index:2!important}
@@ -1139,7 +1139,7 @@ body:not(.dark-mode) input:focus-visible{outline:2px solid #b5beb8!important;out
  .heroBox>div:first-child{align-self:start!important;max-width:100%!important}
  .heroArt{inset:0!important;align-items:stretch!important}
  .bag-showcase{padding:0!important;align-items:flex-end!important;justify-content:space-around!important}
- .bag-showcase img{width:34%!important;height:62%!important;max-height:none!important;object-fit:contain!important}
+ .bag-showcase img{display:block!important;visibility:visible!important;opacity:1!important;flex:0 1 34%!important;width:34%!important;height:62%!important;max-height:none!important;object-fit:contain!important}
  .bag-showcase img:nth-child(2){transform:translateY(-7%) scale(1.08)!important}
 }
 @media(prefers-reduced-motion:reduce){.heroArt{transition:none!important}}
@@ -1441,12 +1441,13 @@ document.getElementById('year').textContent=new Date().getFullYear();updateCount
 <script>
 (function(){
  const updateBagsHero=()=>{
-  const y=window.scrollY||0;
-  const progress=Math.min(1,Math.max(0,y/460));
-  const hero=document.querySelector('.heroArt');
-  if(!hero)return;
-  hero.style.setProperty('--bags-hero-opacity',String(1-progress));
-  hero.style.setProperty('--bags-hero-shift',(progress*34)+'px');
+  const art=document.querySelector('.heroArt');
+  const section=document.querySelector('.heroBox');
+  if(!art||!section)return;
+  const rect=section.getBoundingClientRect();
+  const progress=Math.min(1,Math.max(0,(-rect.top)/(Math.max(1,rect.height)*0.78)));
+  art.style.setProperty('--bags-hero-opacity',String(1-progress));
+  art.style.setProperty('--bags-hero-shift',(-progress*38)+'px');
  };
  updateBagsHero();
  window.addEventListener('scroll',updateBagsHero,{passive:true});

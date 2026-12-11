@@ -830,7 +830,7 @@ function renderCart(){
  let items=cart.map(c=>({...c,p:products.find(p=>p.id===c.id)})).filter(x=>x.p);
  document.getElementById('cartItems').innerHTML=items.length?items.map(x=>{
   const image=(Array.isArray(x.p.images)&&x.p.images.length?x.p.images[0]:x.p.image)||'';
-  return '<div class="cartitem"><div class="cartitem-product">'+(image?'<img class="cartitem-image" src="'+esc(image)+'" alt="'+esc(x.p.name)+'" loading="lazy">':'<div class="cartitem-image cartitem-no-image">صورة غير متاحة</div>')+'<div class="cartitem-details"><strong>'+esc(x.p.name)+'</strong><div class="cartitem-meta">الكمية: '+x.qty+' — '+money(x.p.price)+'</div></div></div><button onclick="removeCart(\\''+x.id+'\\')">حذف</button></div>';
+  return '<div class="cartitem"><div class="cartitem-product">'+(image?'<img class="cartitem-image" src="'+esc(image)+'" alt="'+esc(x.p.name)+'" loading="lazy">':'<div class="cartitem-image cartitem-no-image">صورة غير متاحة</div>')+'<div class="cartitem-details"><strong>'+esc(x.p.name)+'</strong><div class="cartitem-meta">الكمية: '+x.qty+' — '+money(x.p.price)+'</div></div></div><button onclick="removeCart(\''+x.id+'\')">حذف</button></div>';
  }).join(''):'<p>السلة فاضية. اختار المنتجات اللي تعجبك.</p>';
  let total=items.reduce((s,x)=>s+(Number(x.p.price)||0)*x.qty,0);
  document.getElementById('cartTotal').textContent='الإجمالي التقريبي: '+(items.some(x=>x.p.price==null)?'يُحدد بعد إضافة الأسعار':money(total));

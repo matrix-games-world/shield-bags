@@ -2,8 +2,6 @@ name: Sync store products and images from Firebase
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/10 * * * *"
 
 permissions:
   contents: write

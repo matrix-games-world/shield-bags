@@ -43,26 +43,35 @@ onSnapshot(productsRef, (snapshot) => {
 window.shieldAdminLogin = async (username, password) => {
   const normalizedUsername = String(username || "").trim().toLowerCase();
   if (!/^[a-z0-9._-]{3,30}$/.test(normalizedUsername)) {
-    throw new Error("اكتب اسم المستخدم بشكل صحيح.");
+    throw new Error("اسم المستخدم غير صحيح. استخدم besho123.");
   }
-  // Firebase Email/Password requires an email internally; customers/admins enter only the username.
+  if (!password) throw new Error("اكتب كلمة المرور.");
+
+  // The username is mapped to the internal Firebase email; the email is never shown in the storefront.
   const internalEmail = `${normalizedUsername}@shield-bags-store.com`;
-  const credential = await signInWithEmailAndPassword(auth, internalEmail, password);
-  const marker = await getDoc(doc(db, "admins", credential.user.uid));
-
-  if (!marker.exists() || marker.data().role !== "admin") {
-    await signOut(auth);
-    throw new Error("الحساب سجّل الدخول، لكنه غير مضاف كأدمن للموقع بعد.");
+  let credential;
+  try {
+    credential = await signInWithEmailAndPassword(auth, internalEmail, password);
+  } catch (error) {
+    console.error("Firebase sign-in failed:", error);
+    throw error;
   }
 
+  try {
+    const marker = await getDoc(doc(db, "admins", credential.user.uid));
+    if (!marker.exists() || marker.data()?.role !== "admin") {
+      await signOut(auth);
+      throw new Error("تم قبول كلمة المرور، لكن حسابك غير مسجل كأدمن في admins باستخدام UID الصحيح.");
+    }
+  } catch (error) {
+    if (auth.currentUser) await signOut(auth).catch(() => {});
+    console.error("Admin permission check failed:", error);
+    throw error;
+  }
+
+  // Do not upload the entire starter catalog during sign-in. That made login wait
+  // on many Firestore writes and could leave the button stuck on a saving message.
   currentAdmin = credential.user;
-  const snapshot = await getDocs(productsRef);
-  if (snapshot.empty) {
-    const seedProducts = window.shieldGetProducts?.() || [];
-    await Promise.all(seedProducts.map((product) =>
-      setDoc(doc(db, "products", product.id), productDocument(product))
-    ));
-  }
   return credential.user;
 };
 

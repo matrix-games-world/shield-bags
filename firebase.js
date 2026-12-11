@@ -40,8 +40,14 @@ onSnapshot(productsRef, (snapshot) => {
   console.error("Could not load the public product catalog:", error);
 });
 
-window.shieldAdminLogin = async (email, password) => {
-  const credential = await signInWithEmailAndPassword(auth, email, password);
+window.shieldAdminLogin = async (username, password) => {
+  const normalizedUsername = String(username || "").trim().toLowerCase();
+  if (!/^[a-z0-9._-]{3,30}$/.test(normalizedUsername)) {
+    throw new Error("اكتب اسم المستخدم بشكل صحيح.");
+  }
+  // Firebase Email/Password requires an email internally; customers/admins enter only the username.
+  const internalEmail = `${normalizedUsername}@shield-bags-store.com`;
+  const credential = await signInWithEmailAndPassword(auth, internalEmail, password);
   const marker = await getDoc(doc(db, "admins", credential.user.uid));
 
   if (!marker.exists() || marker.data().role !== "admin") {

@@ -743,6 +743,51 @@ body.dark-mode .admin-toolbar{background:#171c1a;border-color:#34413a}body.dark-
 .admin-products-section{margin-top:20px;padding-top:16px;border-top:2px solid #e4e9e5}.admin-products-heading h3{margin:0 0 5px;color:#17251b!important;font-size:19px}.admin-products-heading p{margin:0 0 12px;color:#58645b!important;font-size:13px}
 #adminProducts{display:grid;gap:9px}#adminProducts .adminitem{background:#fff!important;border:1px solid #dce3de!important;border-radius:12px!important;padding:10px!important}#adminProducts .adminitem strong{color:#17251b!important}#adminProducts .adminitem button{background:#f1f5f2!important;color:#174c2b!important;border:1px solid #b9c9bd!important;padding:9px 13px!important;font-weight:700}#adminProducts .admin-empty{color:#58645b!important;background:#f7f9f7;padding:14px;border-radius:10px}
 @media(max-width:600px){#adminToolbar .admin-toolbar-actions button{min-height:46px}.admin-products-heading h3{font-size:17px}#adminProducts .adminitem{align-items:flex-start;flex-wrap:wrap}}
+
+/* Complete light/dark theme coverage, including the admin login icon and workspace */
+.admin-top-button{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #e5e5e5;border-radius:6px;background:#fff;color:#171717;font-size:13px;font-weight:700;white-space:nowrap}
+.admin-top-button svg{width:19px;height:19px;flex:none;stroke:currentColor}
+.admin-top-button span{color:inherit}
+body.dark-mode{background:#0d1110!important;color:#f1f3f1!important}
+body.dark-mode .admin-top-button{background:#171d19!important;color:#f1f3ef!important;border-color:#37443b!important}
+body.dark-mode .admin-top-button svg{stroke:currentColor!important}
+body.dark-mode #adminToolbar{background:#101512!important;color:#f1f3f1!important;border-color:#2c3a31!important;box-shadow:0 8px 28px #0006!important}
+body.dark-mode #adminToolbar .admin-session strong,
+body.dark-mode #adminToolbar .admin-session small,
+body.dark-mode #adminToolbar .admin-editor h3,
+body.dark-mode #adminToolbar .admin-editor p,
+body.dark-mode #adminToolbar .admin-editor label,
+body.dark-mode #adminToolbar .admin-editor summary,
+body.dark-mode #adminToolbar .admin-products-heading h3,
+body.dark-mode #adminToolbar .admin-products-heading p,
+body.dark-mode #adminProducts .adminitem strong{color:#f1f3f1!important}
+body.dark-mode #adminToolbar .admin-editor,
+body.dark-mode #adminToolbar .admin-products-section{background:#151d18!important;color:#f1f3f1!important;border-color:#344238!important}
+body.dark-mode #adminToolbar .admin-editor .field input:not([type=file]),
+body.dark-mode #adminToolbar .admin-editor .field select,
+body.dark-mode #adminToolbar .admin-editor .field textarea{background:#0d1410!important;color:#f1f3f1!important;border-color:#435448!important}
+body.dark-mode #adminToolbar .admin-editor .image-pick-button,
+body.dark-mode #adminToolbar .admin-editor .image-preview-wrap,
+body.dark-mode #adminToolbar .admin-editor .extra-image-details,
+body.dark-mode #adminProducts .adminitem{background:#101813!important;color:#e8eee9!important;border-color:#344238!important}
+body.dark-mode #adminToolbar .admin-editor .image-pick-button{color:#b9f5c7!important;border-color:#70a77d!important}
+body.dark-mode #adminToolbar .admin-editor .primary{background:#d7e8da!important;color:#102015!important}
+body.dark-mode #adminToolbar .admin-editor .secondary,
+body.dark-mode #adminProducts .adminitem button{background:#202c24!important;color:#f1f3f1!important;border-color:#435448!important}
+body.dark-mode .modal .panel{background:#151d18!important;color:#f1f3f1!important;border-color:#344238!important}
+body.dark-mode .modal .panel h2,
+body.dark-mode .modal .panel h3,
+body.dark-mode .modal .panel label,
+body.dark-mode .modal .panel strong{color:#f1f3f1}
+body.dark-mode .modal .field input,
+body.dark-mode .modal .field select,
+body.dark-mode .modal .field textarea{background:#0d1410!important;color:#f1f3f1!important;border-color:#435448!important}
+body.dark-mode .modal .secondary,
+body.dark-mode .modal .close{background:#202c24!important;color:#f1f3f1!important;border-color:#435448!important}
+body.dark-mode .modal .primary{background:#d7e8da!important;color:#102015!important}
+body.dark-mode .search button{color:inherit}
+@media(max-width:600px){.admin-top-button{padding:8px 9px;font-size:12px;gap:5px}.admin-top-button svg{width:17px;height:17px}}
+
 </style>
 </head>
 <body>

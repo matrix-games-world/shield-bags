@@ -1292,6 +1292,89 @@ body.dark-mode .hero-brand-logo{filter:none!important}
 #promotions .promo-prev{left:10px!important}
 #promotions .promo-next{right:10px!important}
 #promotions .promo-dots{bottom:0!important}
+
+/* Final layout repair: keep all three product photos in the hero composition */
+.heroBox{
+  height:auto!important;min-height:0!important;display:flex!important;
+  flex-direction:column!important;align-items:center!important;
+  justify-content:flex-start!important;gap:8px!important;
+  padding:24px 18px 0!important;overflow:hidden!important;
+  position:relative!important;
+}
+.heroBox>div:first-child{
+  position:relative!important;z-index:2!important;width:100%!important;
+  max-width:100%!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;text-align:center!important;
+}
+.heroArt{
+  position:relative!important;inset:auto!important;z-index:1!important;
+  display:block!important;width:100%!important;height:auto!important;
+  min-height:0!important;margin:0!important;padding:0!important;
+  opacity:1!important;visibility:visible!important;transform:none!important;
+  overflow:visible!important;pointer-events:none!important;
+}
+.bag-showcase{
+  position:relative!important;inset:auto!important;left:auto!important;right:auto!important;
+  bottom:auto!important;top:auto!important;width:100%!important;
+  height:clamp(230px,34vw,390px)!important;min-height:0!important;
+  display:flex!important;align-items:flex-end!important;justify-content:center!important;
+  gap:0!important;padding:0!important;margin:0 auto!important;overflow:visible!important;
+  filter:none!important;
+}
+.bag-showcase img{
+  position:relative!important;inset:auto!important;display:block!important;
+  flex:0 1 34%!important;width:34%!important;height:100%!important;
+  max-width:34%!important;max-height:none!important;min-width:0!important;
+  object-fit:contain!important;object-position:center bottom!important;
+  opacity:1!important;visibility:visible!important;padding:0!important;margin:0!important;
+  transform:none!important;filter:drop-shadow(0 12px 12px #0005)!important;
+}
+.bag-showcase img:nth-child(2){transform:translateY(-8px) scale(1.08)!important;z-index:2!important}
+.bag-showcase img:nth-child(1),.bag-showcase img:nth-child(3){z-index:1!important}
+.heroArt small{display:none!important}
+#promotions .promo-carousel{
+  position:relative!important;isolation:isolate!important;
+  padding:0!important;margin:0!important;overflow:hidden!important;
+}
+#promotions .promo-card{
+  position:relative!important;display:block!important;width:100%!important;
+  height:auto!important;aspect-ratio:3.64/1!important;overflow:hidden!important;
+  margin:0!important;padding:0!important;
+}
+#promotions .promo-card img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;
+}
+#promotions .promo-arrow{
+  position:absolute!important;top:50%!important;bottom:auto!important;
+  transform:translateY(-50%)!important;z-index:8!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:42px!important;height:42px!important;border-radius:50%!important;
+  margin:0!important;padding:0!important;
+}
+#promotions .promo-prev{left:12px!important;right:auto!important}
+#promotions .promo-next{right:12px!important;left:auto!important}
+#promotions .promo-dots{
+  position:absolute!important;left:50%!important;right:auto!important;
+  bottom:10px!important;top:auto!important;transform:translateX(-50%)!important;
+  z-index:9!important;display:flex!important;align-items:center!important;
+  justify-content:center!important;gap:8px!important;width:max-content!important;
+  margin:0!important;padding:5px 9px!important;border-radius:20px!important;
+  background:rgba(0,0,0,.28)!important;
+}
+#promotions .promo-dots button{display:block!important;position:relative!important;margin:0!important}
+@media(max-width:700px){
+ .heroBox{padding:18px 10px 0!important;gap:5px!important}
+ .bag-showcase{height:clamp(190px,58vw,270px)!important}
+ .bag-showcase img{flex-basis:34%!important;width:34%!important;max-width:34%!important}
+ .bag-showcase img:nth-child(2){transform:translateY(-5px) scale(1.08)!important}
+ #promotions .promo-card{aspect-ratio:3.15/1!important}
+ #promotions .promo-arrow{width:34px!important;height:34px!important}
+ #promotions .promo-prev{left:7px!important}
+ #promotions .promo-next{right:7px!important}
+ #promotions .promo-dots{bottom:6px!important;gap:6px!important}
+}
+
 </style>
 </head>
 <body>

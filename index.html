@@ -1475,7 +1475,7 @@ body.dark-mode .hero-brand-logo{filter:none!important}
 <section class="wrap" id="benefits"><div class="features"><div class="feature"><div class="emoji">🚚</div><div><strong>توصيل حسب منطقتك</strong><span>أضف تفاصيل التوصيل عند تجهيز الطلب</span></div></div><div class="feature"><div class="emoji">🛍️</div><div><strong>طلب سهل</strong><span>اجمع منتجاتك في السلة قبل الطلب</span></div></div><div class="feature"><div class="emoji">🔒</div><div><strong>بياناتك بأمان</strong><span>إعداد الدفع الإلكتروني يتطلب تفعيل بوابة دفع</span></div></div></div></section>
 </main>
 <section id="productDetail" class="product-detail-view hidden"></section><footer id="contact"><div class="footin"><div><div style="font-weight:900;letter-spacing:1px">SHIELD BAGS STORE</div><p>اختيارك اليومي للشنط المدرسية وشنط الظهر.</p></div><div><strong>تواصل معنا</strong><p>للطلب والاستفسار: <a href="tel:01000379944" style="color:#fff">01000379944</a></p><p>رقم التواصل قابل للتغيير من إعدادات الموقع لاحقًا.</p></div><div><p>© <span id="year"></span> SHIELD BAGS STORE</p></div></div></footer>
-<nav class="mobile-bottom-nav"><a href="#home" onclick="showHome()" class="bottom-item"><span>⌂</span><small>الرئيسية</small></a><a href="#products" onclick="showHome()" class="bottom-item"><span>⌕</span><small>بحث</small></a><a href="#products" onclick="showHome()" class="bottom-item"><span>▦</span><small>المنتجات</small></a><button onclick="openCart()" class="bottom-item"><span>🛒</span><small>السلة</small></button><button onclick="openWishlist()" class="bottom-item"><span>♡</span><small>المفضلة</small></button></nav><div class="modal" id="cartModal"><div class="panel"><button class="close" onclick="closeModal('cartModal')">×</button><h2>سلة المشتريات</h2><div id="cartItems"></div><div id="cartTotal" style="font-weight:bold;margin:15px 0"></div><button class="primary" onclick="checkout()">إكمال الطلب</button></div></div>
+<nav class="mobile-bottom-nav"><a href="#home" onclick="showHome()" class="bottom-item"><span>⌂</span><small>الرئيسية</small></a><a href="#products" onclick="showHome()" class="bottom-item"><span>⌕</span><small>بحث</small></a><a href="#products" onclick="showHome()" class="bottom-item"><span>▦</span><small>المنتجات</small></a><button id="bottomCartTrigger" onclick="openCart()" class="bottom-item"><span class="bottom-cart-icon">🛒</span><small>السلة</small><b id="bottomCartCount" class="bottom-cart-count">0</b></button><button onclick="openWishlist()" class="bottom-item"><span>♡</span><small>المفضلة</small></button></nav><div class="modal" id="cartModal"><div class="panel"><button class="close" onclick="closeModal('cartModal')">×</button><h2>سلة المشتريات</h2><div id="cartItems"></div><div id="cartTotal" style="font-weight:bold;margin:15px 0"></div><button class="primary" onclick="checkout()">إكمال الطلب</button></div></div>
 <div class="modal" id="checkoutModal"><div class="panel"><button class="close" onclick="closeModal('checkoutModal')">×</button><h2>بيانات الطلب</h2><form id="orderForm"><div class="row2"><div class="field"><label>الاسم بالكامل</label><input name="name" required></div><div class="field"><label>رقم الموبايل</label><input name="phone" type="tel" required></div></div><div class="field"><label>المحافظة / المنطقة</label><input name="area" required></div><div class="field"><label>العنوان بالتفصيل</label><textarea name="address" required></textarea></div><div class="field"><label>طريقة الدفع</label><select name="payment"><option>الدفع عند الاستلام</option><option disabled>الدفع الإلكتروني (يتاح بعد تفعيل بوابة الدفع)</option></select></div><button class="primary" type="submit">تأكيد الطلب مبدئيًا</button><p style="font-size:12px;color:#777">بعد الضغط على تأكيد الطلب، هتتفتح رسالة واتساب جاهزة بتفاصيل الطلب لإرسالها للمتجر.</p></form></div></div>
 <div class="modal" id="adminModal"><div class="panel"><button class="close" onclick="closeModal('adminModal')">×</button><h2>تسجيل دخول الأدمن</h2><div class="notice">سجّل الدخول مرة واحدة. سيظل الحساب متصلًا على هذا الجهاز حتى تختار تسجيل الخروج.</div><div class="field"><label>اسم المستخدم</label><input id="adminEmail" type="text" inputmode="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="besho123"></div><div class="field"><label>كلمة السر</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="كلمة سر حساب Firebase"></div><button class="primary" onclick="adminLogin()">تسجيل الدخول</button><p id="adminStatus" class="notice" role="status" aria-live="polite" style="display:none;font-weight:700;white-space:pre-wrap"></p></div></div>
 <div class="modal" id="wishModal"><div class="panel"><button class="close" onclick="closeModal('wishModal')">×</button><h2>المفضلة</h2><div id="wishItems"></div></div></div>
@@ -1515,7 +1515,7 @@ const money=n=>n===null||n===''||n===undefined?'السعر يُحدد قريبً
 function persist(){localStorage.setItem('shieldProducts',JSON.stringify(products));localStorage.setItem('shieldCart',JSON.stringify(cart));localStorage.setItem('shieldWishlist',JSON.stringify(wishlist));updateCounts()}
 window.shieldGetProducts=()=>products;
 window.shieldApplyCloudProducts=items=>{const merged=new Map(products.map(p=>[p.id,p]));for(const item of items){if(item&&typeof item.id==='string')merged.set(item.id,{...(merged.get(item.id)||{}),...item})}products=[...merged.values()];localStorage.setItem('shieldProducts',JSON.stringify(products));renderProducts();if(admin)renderAdminProducts()};
-function updateCounts(){document.getElementById('cartCount').textContent=cart.reduce((a,x)=>a+x.qty,0);document.getElementById('wishCount').textContent=wishlist.length}
+function updateCounts(){const total=cart.reduce((a,x)=>a+x.qty,0);document.getElementById('cartCount').textContent=total;const bottomCount=document.getElementById('bottomCartCount');if(bottomCount)bottomCount.textContent=total;document.getElementById('wishCount').textContent=wishlist.length}
 
 function toggleTheme(){
   const dark=document.body.classList.toggle('dark-mode');
@@ -1579,7 +1579,7 @@ function addCart(id,sourceButton){
  animateProductToCart(p,sourceButton);
 }
 function animateProductToCart(product,sourceButton){
- const cartButton=document.getElementById('cartTrigger'),count=document.getElementById('cartCount');
+ const cartButton=document.getElementById('bottomCartTrigger'),count=document.getElementById('bottomCartCount');
  if(!cartButton||!sourceButton)return;
  const card=sourceButton.closest('.product');
  const image=(card&&card.querySelector('.product-main-image'))||document.getElementById('detailMainImage');
@@ -1774,5 +1774,14 @@ document.getElementById('year').textContent=new Date().getFullYear();updateCount
 /* The flying product is shown without a white tile or frame. Multiply blends out white image backgrounds. */
 .cart-flyer{width:76px!important;height:76px!important;border-radius:0!important;z-index:100000!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important}
 .cart-flyer img{border-radius:0!important;mix-blend-mode:multiply!important;object-fit:contain!important;filter:drop-shadow(0 5px 7px #0003)!important}
+</style>
+<style id="shield-bottom-cart-arrival">
+/* The flying bag lands on the mobile help bar cart, which shakes with its live quantity badge. */
+#bottomCartTrigger{position:relative}
+.bottom-cart-count{position:absolute;top:0;right:calc(50% - 25px);min-width:18px;height:18px;padding:0 5px;border-radius:20px;background:#111;color:#fff;border:1px solid #fff;font-size:11px;line-height:16px;text-align:center;font-weight:700}
+#bottomCartTrigger.cart-fly-to{animation:bottomCartShake .58s ease-in-out}
+@keyframes bottomCartShake{0%,100%{transform:translateX(0) rotate(0)}15%{transform:translateX(-4px) rotate(-8deg)}30%{transform:translateX(4px) rotate(8deg)}45%{transform:translateX(-3px) rotate(-6deg)}60%{transform:translateX(3px) rotate(6deg)}75%{transform:translateX(-1px) rotate(-2deg)}}
+.bottom-cart-count.cart-count-bump{animation:cartCountBump .5s ease-out}
+@media(prefers-reduced-motion:reduce){#bottomCartTrigger.cart-fly-to,.bottom-cart-count.cart-count-bump{animation:none!important}}
 </style>
 </body></html>

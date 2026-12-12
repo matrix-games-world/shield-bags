@@ -23,9 +23,9 @@
 <path d="M65 375H1035" stroke="#d7b15c" stroke-opacity=".4" stroke-width="2"/>
 <ellipse cx="550" cy="880" rx="520" ry="420" fill="url(#spot)"/>
 <g filter="url(#shadow)">
- <image xlink:href="../products/FB_IMG_1792672234943.png" x="10" y="430" width="350" height="650" preserveAspectRatio="xMidYMid meet"/>
- <image xlink:href="../products/FB_IMG_1792672321265.png" x="370" y="410" width="360" height="680" preserveAspectRatio="xMidYMid meet"/>
- <image xlink:href="../products/FB_IMG_1792672806551.png" x="740" y="430" width="350" height="650" preserveAspectRatio="xMidYMid meet"/>
+ <image xlink:href="products/FB_IMG_1792672234943.png" x="10" y="430" width="350" height="650" preserveAspectRatio="xMidYMid meet"/>
+ <image xlink:href="products/FB_IMG_1792672321265.png" x="370" y="410" width="360" height="680" preserveAspectRatio="xMidYMid meet"/>
+ <image xlink:href="products/FB_IMG_1792672806551.png" x="740" y="430" width="350" height="650" preserveAspectRatio="xMidYMid meet"/>
 </g>
 <path d="M80 1110H1020" stroke="url(#gold)" stroke-width="4"/>
 <rect x="280" y="1160" width="540" height="110" rx="55" fill="url(#gold)" stroke="#ffe5a0" stroke-width="3"/>

@@ -1517,8 +1517,13 @@ window.shieldGetProducts=()=>products;
 window.shieldApplyCloudProducts=items=>{const merged=new Map(products.map(p=>[p.id,p]));for(const item of items){if(item&&typeof item.id==='string')merged.set(item.id,{...(merged.get(item.id)||{}),...item})}products=[...merged.values()];localStorage.setItem('shieldProducts',JSON.stringify(products));renderProducts();if(admin)renderAdminProducts()};
 function updateCounts(){const total=cart.reduce((a,x)=>a+x.qty,0);document.getElementById('cartCount').textContent=total;const bottomCount=document.getElementById('bottomCartCount');if(bottomCount)bottomCount.textContent=total;document.getElementById('wishCount').textContent=wishlist.length}
 
+function setHeroThemeImage(dark){
+  const banner=document.querySelector('.hero-banner-image');
+  if(banner)banner.src=dark?'assets/hero-banner.svg?v=180089752f':'assets/hero-banner-light.svg?v=b96aec2';
+}
 function toggleTheme(){
   const dark=document.body.classList.toggle('dark-mode');
+  setHeroThemeImage(dark);
   const btn=document.getElementById('themeToggle');
   if(btn){btn.textContent=dark?'☀':'☾';btn.title=dark?'التحويل للوضع الفاتح':'التحويل للوضع الداكن';btn.setAttribute('aria-label',btn.title);}
   try{localStorage.setItem('shield-bags-theme',dark?'dark':'light')}catch(e){}
@@ -1526,6 +1531,7 @@ function toggleTheme(){
 (function initTheme(){
   let saved='dark';try{saved=localStorage.getItem('shield-bags-theme')||'dark'}catch(e){}
   if(saved==='dark')document.body.classList.add('dark-mode');
+  setHeroThemeImage(saved==='dark');
   const btn=document.getElementById('themeToggle');
   if(btn){const dark=document.body.classList.contains('dark-mode');btn.textContent=dark?'☀':'☾';btn.title=dark?'التحويل للوضع الفاتح':'التحويل للوضع الداكن';btn.setAttribute('aria-label',btn.title);}
 })();

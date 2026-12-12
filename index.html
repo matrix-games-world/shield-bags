@@ -1435,6 +1435,13 @@ body.dark-mode .hero-brand-logo{filter:none!important}
 .heroBox{display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;padding:0!important;margin:0!important;overflow:hidden!important;background:none!important}
 .hero-banner-image{display:block!important;width:100%!important;height:auto!important;max-width:100%!important;object-fit:contain!important;margin:0 auto!important}
 
+
+/* Admin menu stays closed until the Admin badge is tapped; logout stays in the header */
+.admin-toolbar{display:block}
+.admin-logout-top{align-items:center;justify-content:center;min-height:38px;padding:7px 11px;border:1px solid #b58a35;border-radius:5px;background:#d6ad55;color:#17130a;font-size:12px;font-weight:800;white-space:nowrap}
+.admin-logout-top:not(.hidden){display:inline-flex}
+@media(max-width:600px){.headin .actions .admin-logout-top{min-height:36px;padding:6px 8px;font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -1442,10 +1449,10 @@ body.dark-mode .hero-brand-logo{filter:none!important}
 <header class="header"><div class="headin">
 <a class="brand" href="#" style="text-decoration:none" aria-label="SHIELD BAGS STORE"><div class="brandmark"><img src="assets/shield-logo.png" alt="SHIELD BAGS STORE"></div></a>
 <div class="autofill-decoys" aria-hidden="true"><input type="text" name="username" autocomplete="username" tabindex="-1"><input type="password" name="password" autocomplete="current-password" tabindex="-1"></div><div class="search"><input id="search" type="text" name="shield_catalog_query" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="search" readonly data-lpignore="true" data-1p-ignore="true" data-bwignore="true" placeholder="دور على الشنطة اللي بتدور عليها..." aria-label="بحث عن المنتجات" role="searchbox"><button id="clearSearch" class="clear-search" type="button" aria-label="مسح البحث" title="مسح البحث" onclick="clearProductSearch()" style="display:none">×</button><button type="button" aria-label="بحث" onclick="renderProducts()">⌕</button></div>
-<div class="actions"><button class="admin-top-button" type="button" onclick="openAdmin()" aria-label="دخول إدارة المتجر" title="دخول الأدمن فقط"><svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12v11H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="15" r="1.2" fill="currentColor"/></svg><span>دخول الإدارة</span></button><button class="iconbtn theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي" title="تبديل الوضع الليلي">☾</button><button class="iconbtn" onclick="openWishlist()" aria-label="المفضلة">♡ <span id="wishCount">0</span></button><button class="iconbtn" id="cartTrigger" onclick="openCart()" aria-label="سلة المشتريات" title="فتح سلة المشتريات">🛒 <span id="cartCount">0</span></button></div>
+<div class="actions"><button class="admin-logout-top hidden" type="button" onclick="adminLogout()">تسجيل الخروج</button><button class="admin-top-button" type="button" onclick="openAdmin()" aria-label="دخول إدارة المتجر" title="دخول الأدمن فقط"><svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12v11H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="15" r="1.2" fill="currentColor"/></svg><span>دخول الإدارة</span></button><button class="iconbtn theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي" title="تبديل الوضع الليلي">☾</button><button class="iconbtn" onclick="openWishlist()" aria-label="المفضلة">♡ <span id="wishCount">0</span></button><button class="iconbtn" id="cartTrigger" onclick="openCart()" aria-label="سلة المشتريات" title="فتح سلة المشتريات">🛒 <span id="cartCount">0</span></button></div>
 </div><nav class="nav"><a href="#home" onclick="showHome()">الرئيسية</a><a href="#products">كل المنتجات</a><a href="#products" onclick="setCategory('مدرسي')">شنط مدرسية</a><a href="#products" onclick="setCategory('ظهر')">شنط ظهر</a><a href="#benefits">مميزاتنا</a><a href="#contact">تواصل معنا</a></nav></header>
 <section id="adminToolbar" class="admin-toolbar hidden" aria-live="polite">
- <div class="admin-toolbar-head"><div class="admin-session"><span class="admin-online-dot"></span><div><strong>أنت مسجل دخول كأدمن</strong><small id="adminIdentity">besho123</small></div></div><div class="admin-toolbar-actions"><button type="button" class="primary" onclick="startNewProduct()">＋ إضافة منتج</button><button type="button" class="secondary" onclick="toggleAdminEditor()">إظهار / إخفاء المحرر</button><button type="button" class="secondary" onclick="adminLogout()">تسجيل خروج</button></div></div>
+ <div class="admin-toolbar-head"><div class="admin-session"><span class="admin-online-dot"></span><div><strong>أنت مسجل دخول كأدمن</strong><small id="adminIdentity">besho123</small></div></div><div class="admin-toolbar-actions"><button type="button" class="primary" onclick="startNewProduct()">＋ إضافة منتج</button><button type="button" class="secondary" onclick="toggleAdminEditor()">إظهار / إخفاء المحرر</button></div></div>
  <div id="adminEditor" class="admin-editor hidden">
  <div class="easy-editor-heading"><div><h3 id="adminEditorTitle">إضافة منتج جديد</h3><p>املأ البيانات دي، وبعدها اضغط حفظ.</p></div><button type="button" class="secondary" onclick="cancelProductEdit()">إغلاق</button></div>
  <form id="productForm"><input type="hidden" name="id">
@@ -1638,7 +1645,7 @@ window.shieldAdminStateChanged=(signedIn,email)=>updateAdminUI(signedIn,email);
 function updateAdminUI(signedIn,email){
  admin=!!signedIn;
  const bar=document.getElementById('adminToolbar');
- if(bar)bar.classList.toggle('hidden',!admin);
+ if(bar)bar.classList.add('hidden');
  const top=document.querySelector('.admin-top-button');
  if(top){
   top.title=admin?'إظهار أو إخفاء أدوات الإدارة':'دخول الأدمن';
@@ -1650,6 +1657,8 @@ function updateAdminUI(signedIn,email){
    top.setAttribute('aria-label','دخول إدارة المتجر');
   }
  }
+ const logoutTop=document.querySelector('.admin-logout-top');
+ if(logoutTop)logoutTop.classList.toggle('hidden',!admin);
  const identity=document.getElementById('adminIdentity');if(identity)identity.textContent='حساب الأدمن';
  if(admin){renderProducts();renderAdminProducts();}
 }

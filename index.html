@@ -1599,7 +1599,7 @@ function animateProductToCart(product,sourceButton){
  const motion=flyer.animate([
   {transform:'translate(0,0) scale(1)',opacity:1,offset:0,easing:'cubic-bezier(.18,.72,.25,1)'},
   {transform:'translate('+centerX+'px,'+centerY+'px) scale(1.28)',opacity:1,offset:.42,easing:'linear'},
-  {transform:'translate('+centerX+'px,'+centerY+'px) scale(1.28)',opacity:1,offset:.55,easing:'cubic-bezier(.35,0,.2,1)'},
+  {transform:'translate('+centerX+'px,'+centerY+'px) scale(1.28)',opacity:1,offset:.485,easing:'cubic-bezier(.35,0,.2,1)'},
   {transform:'translate('+dx+'px,'+dy+'px) scale(.12)',opacity:.12,offset:1}
  ],{duration:4200,easing:'linear',fill:'forwards'});
  motion.onfinish=()=>{flyer.remove();cartButton.classList.remove('cart-fly-to');void cartButton.offsetWidth;cartButton.classList.add('cart-fly-to');if(count){count.classList.remove('cart-count-bump');void count.offsetWidth;count.classList.add('cart-count-bump')}};

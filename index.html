@@ -1260,58 +1260,38 @@ body.dark-mode .heroBox p{color:#f5f5f1!important}
 body.dark-mode .hero-brand-logo{filter:none!important}
 
 
-/* Hero: compact banner with three dramatically larger original bag photos */
-.heroBox{
- min-height:455px!important;
- height:455px!important;
- padding:26px 20px 0!important;
- position:relative!important;
- overflow:hidden!important;
-}
-.heroBox>div:first-child{
- position:relative!important;z-index:7!important;
-}
-.heroArt{
- position:absolute!important;inset:0!important;
- width:100%!important;height:100%!important;
- z-index:5!important;display:block!important;
- opacity:1!important;transform:none!important;
-}
-.bag-showcase{
- position:absolute!important;left:0!important;right:0!important;
- top:30%!important;bottom:0!important;
- width:100%!important;height:70%!important;min-height:0!important;
- display:flex!important;align-items:flex-end!important;
- justify-content:center!important;gap:0!important;
- padding:0!important;overflow:visible!important;
-}
-.bag-showcase img{
- display:block!important;visibility:visible!important;opacity:1!important;
- flex:0 0 59%!important;width:59%!important;height:100%!important;
- max-height:none!important;object-fit:contain!important;
- object-position:center bottom!important;padding:0!important;margin:0 0 0 -17%!important;
- filter:drop-shadow(0 13px 12px #0007)!important;
-}
-.bag-showcase img:first-child{margin-left:0!important}
-.bag-showcase img:nth-child(1){transform:scale(1.16)!important;z-index:1}
-.bag-showcase img:nth-child(2){transform:translateY(-5%) scale(1.22)!important;z-index:3}
-.bag-showcase img:nth-child(3){transform:scale(1.16)!important;z-index:2}
+/* Reliable hero bag layout: show all three source photos clearly */
+.heroBox{height:520px!important;min-height:520px!important;padding:22px 16px 0!important;position:relative!important;overflow:hidden!important}
+.heroBox>div:first-child{position:relative!important;z-index:8!important}
+.heroArt{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;z-index:5!important;opacity:1!important;visibility:visible!important;filter:none!important}
+.bag-showcase{position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:100%!important;height:58%!important;min-height:0!important;display:block!important;overflow:visible!important;padding:0!important}
+.bag-showcase img{position:absolute!important;display:block!important;visibility:visible!important;opacity:1!important;bottom:0!important;top:auto!important;width:46%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center bottom!important;padding:0!important;margin:0!important;filter:drop-shadow(0 10px 10px #0007)!important}
+.bag-showcase img:nth-child(1){left:0!important;z-index:1!important;transform:scale(1.08)!important;transform-origin:bottom center!important}
+.bag-showcase img:nth-child(2){left:27%!important;z-index:3!important;transform:scale(1.12)!important;transform-origin:bottom center!important}
+.bag-showcase img:nth-child(3){right:0!important;left:auto!important;z-index:2!important;transform:scale(1.08)!important;transform-origin:bottom center!important}
 .heroArt small{display:none!important}
 @media(max-width:700px){
- .heroBox{min-height:445px!important;height:445px!important;padding:18px 10px 0!important}
- .heroBox>div:first-child{grid-column:1!important;grid-row:1!important}
- .hero-brand-logo{width:68px!important;height:54px!important;margin:0 auto 5px!important;align-self:center!important}
- .heroBox h1{margin:4px 0!important}
- .heroBox p{margin:3px auto 5px!important}
- .heroBox .cta{margin-top:4px!important;padding:9px 18px!important}
- .bag-showcase{top:43%!important;height:57%!important;padding:0!important}
- .bag-showcase img{flex:0 0 68%!important;width:68%!important;height:100%!important;margin-left:-21%!important}
- .bag-showcase img:first-child{margin-left:0!important}
- .bag-showcase img:nth-child(1){transform:scale(1.18)!important}
- .bag-showcase img:nth-child(2){transform:translateY(-4%) scale(1.24)!important}
- .bag-showcase img:nth-child(3){transform:scale(1.18)!important}
+ .heroBox{height:500px!important;min-height:500px!important;padding:16px 8px 0!important}
+ .hero-brand-logo{width:66px!important;height:52px!important;margin:0 auto 4px!important}
+ .heroBox h1{font-size:clamp(23px,6.5vw,30px)!important;margin:3px 0!important}
+ .heroBox p{font-size:11px!important;margin:2px auto 4px!important}
+ .heroBox .cta{margin-top:3px!important;padding:8px 15px!important}
+ .bag-showcase{height:54%!important}
+ .bag-showcase img{width:49%!important;height:100%!important}
+ .bag-showcase img:nth-child(1){left:-2%!important;transform:scale(1.08)!important}
+ .bag-showcase img:nth-child(2){left:25%!important;transform:scale(1.12)!important}
+ .bag-showcase img:nth-child(3){right:-2%!important;transform:scale(1.08)!important}
 }
-
+/* Promotions: remove the surrounding frame and stretch the offer image edge-to-edge */
+#promotions{width:100vw!important;max-width:none!important;margin:20px 0 0!important;padding:0!important}
+#promotions .sectionhead{max-width:1200px;margin:0 auto 12px!important;padding:0 16px!important}
+#promotions .promo-carousel{width:100%!important;max-width:none!important;margin:0!important;padding:0 0 25px!important}
+#promotions .promo-card{display:block!important;width:100%!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important}
+#promotions .promo-card img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:cover!important;opacity:1!important}
+#promotions .promo-arrow{top:50%!important}
+#promotions .promo-prev{left:10px!important}
+#promotions .promo-next{right:10px!important}
+#promotions .promo-dots{bottom:0!important}
 </style>
 </head>
 <body>

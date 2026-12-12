@@ -1375,6 +1375,45 @@ body.dark-mode .hero-brand-logo{filter:none!important}
  #promotions .promo-dots{bottom:6px!important;gap:6px!important}
 }
 
+
+/* Composed single-image hero: bags are part of the artwork, never separate overlapping layers */
+.heroBox{
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:flex-start!important;text-align:center!important;
+ width:100%!important;max-width:none!important;height:auto!important;
+ min-height:clamp(570px,53vw,760px)!important;padding:26px 18px 0!important;
+ overflow:hidden!important;isolation:isolate!important;gap:0!important;
+ background-color:#17241f!important;
+ background-image:url('assets/hero-banner.svg')!important;
+ background-repeat:no-repeat!important;background-position:center bottom!important;
+ background-size:100% auto!important;
+}
+.heroBox>div:first-child{
+ position:relative!important;z-index:3!important;width:100%!important;
+ max-width:100%!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;text-align:center!important;
+}
+.hero-brand-logo{width:82px!important;height:66px!important;object-fit:contain!important;margin:0 auto 3px!important}
+.heroBox .eyebrow,.heroBox h1,.heroBox h1 span,.heroBox p{
+ color:#f4f1e7!important;text-align:center!important;text-shadow:0 2px 12px #0009!important;
+}
+.heroBox .eyebrow{font-size:clamp(28px,3vw,42px)!important;letter-spacing:5px!important}
+.heroBox h1{font-size:clamp(20px,2.3vw,32px)!important;margin:5px 0!important;line-height:1.2!important}
+.heroBox p{font-size:clamp(10px,1.1vw,14px)!important;letter-spacing:2px!important;margin:5px auto 9px!important}
+.heroBox .cta{align-self:center!important;margin:8px auto 0!important;color:#172019!important;background:#e4e0d1!important}
+.heroArt{display:none!important}
+@media(max-width:700px){
+ .heroBox{
+  min-height:clamp(430px,118vw,540px)!important;padding:18px 10px 0!important;
+  background-size:100% auto!important;background-position:center bottom!important;
+ }
+ .hero-brand-logo{width:66px!important;height:54px!important;margin-bottom:2px!important}
+ .heroBox .eyebrow{font-size:clamp(25px,7vw,32px)!important;letter-spacing:4px!important}
+ .heroBox h1{font-size:clamp(17px,5vw,22px)!important;margin:4px 0!important}
+ .heroBox p{font-size:10px!important;letter-spacing:1.2px!important;margin:3px auto 5px!important}
+ .heroBox .cta{margin-top:5px!important;padding:8px 15px!important}
+}
+
 </style>
 </head>
 <body>
@@ -1398,7 +1437,7 @@ body.dark-mode .hero-brand-logo{filter:none!important}
 </section>
 
 <main id="homeView">
-<section class="hero"><div class="heroBox"><div><img class="hero-brand-logo" src="assets/shield-logo.png" alt="SHIELD BAGS logo"><div class="eyebrow">SHIELD</div><h1><span>B A G S&nbsp; S T O R E</span></h1><p>STYLE&nbsp; • &nbsp;QUALITY&nbsp; • &nbsp;EVERYDAY</p><a href="#products" class="cta">تسوق المنتجات ←</a></div><div class="heroArt" aria-label="صور شنط حقيقية من المتجر"><div class="bag-showcase"><img src="assets/products/FB_IMG_1792672234943.png" alt="شنطة أطفال باستيل"><img src="assets/products/FB_IMG_1792672321265.png" alt="شنطة أطفال سبايدرمان"><img src="assets/products/FB_IMG_1792672806551.png" alt="شنطة ظهر زيتوني"></div><small>صور حقيقية من منتجات SHIELD BAGS STORE</small></div></div></section>
+<section class="hero"><div class="heroBox"><div><img class="hero-brand-logo" src="assets/shield-logo.png" alt="SHIELD BAGS logo"><div class="eyebrow">SHIELD</div><h1><span>B A G S&nbsp; S T O R E</span></h1><p>STYLE&nbsp; • &nbsp;QUALITY&nbsp; • &nbsp;EVERYDAY</p><a href="#products" class="cta">تسوق المنتجات ←</a></div></div></section>
 <section class="wrap" id="promotions"><div class="sectionhead"><div><h2>عروض المتجر</h2><p>تابع عروض SHIELD BAGS STORE</p></div></div><div class="promo-carousel"><button class="promo-arrow promo-prev" type="button" onclick="changePromo(-1)" aria-label="العرض السابق">‹</button><a class="promo-card" id="promoSlide" href="https://wa.me/201000379944?text=أريد الاستفسار عن عرض 50%25" target="_blank" rel="noopener"><img id="promoImage" src="assets/promos/offer-50-percent.svg" alt="عرض خصم 50 بالمئة على الشنط"></a><button class="promo-arrow promo-next" type="button" onclick="changePromo(1)" aria-label="العرض التالي">›</button><div class="promo-dots" id="promoDots"><button class="active" onclick="showPromo(0)" aria-label="العرض الأول"></button><button onclick="showPromo(1)" aria-label="العرض الثاني"></button></div></div></section>
 <section class="wrap" id="products"><div class="sectionhead"><div><h2>تسوّق الشنط</h2><p>اكتشف موديلات SHIELD BAGS STORE</p></div><span id="resultCount" style="font-size:12px;color:var(--muted)"></span></div>
 <div class="filters"><button class="filter active" onclick="setCategory('الكل',this)">كل المنتجات</button><button class="filter" onclick="setCategory('مدرسي',this)">شنط مدرسية</button><button class="filter" onclick="setCategory('ظهر',this)">شنط ظهر</button><button class="filter" onclick="document.getElementById('promotions').scrollIntoView({behavior:'smooth'})">العروض</button></div>

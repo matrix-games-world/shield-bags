@@ -1,23 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 850" role="img" aria-label="SHIELD BAGS STORE banner with three bags">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1100 1400" role="img" aria-label="SHIELD BAGS STORE portrait banner with three product bags">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#28372f"/><stop offset=".48" stop-color="#17241f"/><stop offset="1" stop-color="#0d1714"/></linearGradient>
- <radialGradient id="glow"><stop stop-color="#829779" stop-opacity=".34"/><stop offset="1" stop-color="#829779" stop-opacity="0"/></radialGradient>
- <pattern id="ornament" width="112" height="112" patternUnits="userSpaceOnUse">
-  <path d="M56 7 C72 25 88 38 105 56 C88 74 72 87 56 105 C40 87 24 74 7 56 C24 38 40 25 56 7Z" fill="none" stroke="#c1c9ad" stroke-opacity=".16" stroke-width="1.5"/>
-  <path d="M56 25 C68 39 73 44 87 56 C73 68 68 73 56 87 C44 73 39 68 25 56 C39 44 44 39 56 25Z" fill="none" stroke="#c1c9ad" stroke-opacity=".11"/>
-  <circle cx="56" cy="56" r="3" fill="#d7dfc8" fill-opacity=".2"/>
- </pattern>
- <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#17241f" stop-opacity="0"/><stop offset="1" stop-color="#0b1411" stop-opacity=".48"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#000" flood-opacity=".58"/></filter>
+ <linearGradient id="bg" x2="0.9" y2="1"><stop stop-color="#242522"/><stop offset=".48" stop-color="#111310"/><stop offset="1" stop-color="#080a08"/></linearGradient>
+ <radialGradient id="spot"><stop stop-color="#b6a078" stop-opacity=".48"/><stop offset="1" stop-color="#b6a078" stop-opacity="0"/></radialGradient>
+ <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="3" fill="#d5ad58" opacity=".48"/><path d="M17 0L34 17 17 34 0 17Z" fill="none" stroke="#d5ad58" stroke-opacity=".12"/></pattern>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe6a0"/><stop offset=".45" stop-color="#d9a83e"/><stop offset="1" stop-color="#8d6420"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="15" flood-color="#000" flood-opacity=".7"/></filter>
 </defs>
-<rect width="1600" height="850" fill="url(#bg)"/>
-<rect width="1600" height="850" fill="url(#glow)"/>
-<rect width="1600" height="850" fill="url(#ornament)"/>
-<path d="M0 620 Q400 560 800 625 T1600 610 V850 H0Z" fill="#080f0c" fill-opacity=".28"/>
-<rect width="1600" height="850" fill="url(#fade)"/>
-<g filter="url(#shadow)">
- <image xlink:href="../products/FB_IMG_1792672234943.png" x="12" y="250" width="510" height="590" preserveAspectRatio="xMidYMid meet"/>
- <image xlink:href="../products/FB_IMG_1792672321265.png" x="545" y="235" width="510" height="605" preserveAspectRatio="xMidYMid meet"/>
- <image xlink:href="../products/FB_IMG_1792672806551.png" x="1078" y="250" width="510" height="590" preserveAspectRatio="xMidYMid meet"/>
+<rect width="1100" height="1400" fill="url(#bg)"/><rect width="1100" height="1400" fill="url(#spot)"/>
+<path d="M0 0H1100V210L930 370H170L0 210Z" fill="#000" opacity=".26"/>
+<path d="M0 0L260 0 0 260ZM1100 0H840L1100 260ZM0 1400V1150L250 1400ZM1100 1400V1150L850 1400Z" fill="url(#dots)"/>
+<path d="M0 0L1100 0M0 1400L1100 1400" stroke="url(#gold)" stroke-width="8"/>
+<path d="M0 65L190 255M1100 65L910 255M0 1335L190 1145M1100 1335L910 1145" stroke="url(#gold)" stroke-width="8" fill="none"/>
+<!-- Original SHIELD logo artwork, recolored gold -->
+<g transform="translate(215 85) scale(1.38)" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M64 4 112 22 106 77Q91 112 64 128 37 112 22 77L16 22Z"/>
+ <path d="M82 35C57 22 35 44 47 61c10 15 36 8 36 25 0 15-20 23-37 12"/>
 </g>
+<text x="395" y="190" font-family="Arial,sans-serif" font-size="65" font-weight="800" fill="#f5f1e8" letter-spacing="1">SHIELD BAGS</text>
+<text x="555" y="252" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" font-weight="700" letter-spacing="15" fill="url(#gold)">STORE</text>
+<path d="M220 278H880" stroke="url(#gold)" stroke-width="3"/>
+<text x="550" y="337" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" letter-spacing="2" fill="#f2d38a">PREMIUM BAGS  •  MODERN STYLE  •  BEST QUALITY</text>
+<path d="M65 375H1035" stroke="#d7b15c" stroke-opacity=".4" stroke-width="2"/>
+<ellipse cx="550" cy="880" rx="520" ry="420" fill="url(#spot)"/>
+<g filter="url(#shadow)">
+ <image xlink:href="../products/FB_IMG_1792672234943.png" x="10" y="430" width="350" height="650" preserveAspectRatio="xMidYMid meet"/>
+ <image xlink:href="../products/FB_IMG_1792672321265.png" x="370" y="410" width="360" height="680" preserveAspectRatio="xMidYMid meet"/>
+ <image xlink:href="../products/FB_IMG_1792672806551.png" x="740" y="430" width="350" height="650" preserveAspectRatio="xMidYMid meet"/>
+</g>
+<path d="M80 1110H1020" stroke="url(#gold)" stroke-width="4"/>
+<rect x="280" y="1160" width="540" height="110" rx="55" fill="url(#gold)" stroke="#ffe5a0" stroke-width="3"/>
+<text x="550" y="1230" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="800" fill="#11130f">SHOP NOW  🛒</text>
+<text x="550" y="1335" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" letter-spacing="5" fill="#d9c28f">CARRY YOUR STYLE</text>
 </svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 850" role="img" aria-label="SHIELD BAGS STORE banner with three bags">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#28372f"/><stop offset=".48" stop-color="#17241f"/><stop offset="1" stop-color="#0d1714"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#829779" stop-opacity=".34"/><stop offset="1" stop-color="#829779" stop-opacity="0"/></radialGradient>
+ <pattern id="ornament" width="112" height="112" patternUnits="userSpaceOnUse">
+  <path d="M56 7 C72 25 88 38 105 56 C88 74 72 87 56 105 C40 87 24 74 7 56 C24 38 40 25 56 7Z" fill="none" stroke="#c1c9ad" stroke-opacity=".16" stroke-width="1.5"/>
+  <path d="M56 25 C68 39 73 44 87 56 C73 68 68 73 56 87 C44 73 39 68 25 56 C39 44 44 39 56 25Z" fill="none" stroke="#c1c9ad" stroke-opacity=".11"/>
+  <circle cx="56" cy="56" r="3" fill="#d7dfc8" fill-opacity=".2"/>
+ </pattern>
+ <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#17241f" stop-opacity="0"/><stop offset="1" stop-color="#0b1411" stop-opacity=".48"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#000" flood-opacity=".58"/></filter>
+</defs>
+<rect width="1600" height="850" fill="url(#bg)"/>
+<rect width="1600" height="850" fill="url(#glow)"/>
+<rect width="1600" height="850" fill="url(#ornament)"/>
+<path d="M0 620 Q400 560 800 625 T1600 610 V850 H0Z" fill="#080f0c" fill-opacity=".28"/>
+<rect width="1600" height="850" fill="url(#fade)"/>
+<g filter="url(#shadow)">
+ <image xlink:href="../products/FB_IMG_1792672234943.png" x="12" y="250" width="510" height="590" preserveAspectRatio="xMidYMid meet"/>
+ <image xlink:href="../products/FB_IMG_1792672321265.png" x="545" y="235" width="510" height="605" preserveAspectRatio="xMidYMid meet"/>
+ <image xlink:href="../products/FB_IMG_1792672806551.png" x="1078" y="250" width="510" height="590" preserveAspectRatio="xMidYMid meet"/>
+</g>
+</svg>

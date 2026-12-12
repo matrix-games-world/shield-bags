@@ -1666,7 +1666,7 @@ function toggleAdminEditor(){const el=document.getElementById('adminEditor');if(
 function startNewProduct(){const form=document.getElementById('productForm');form.reset();form.elements.id.value='';showProductImagePreview('');document.getElementById('adminEditorTitle').textContent='إضافة منتج جديد';document.getElementById('adminEditor').classList.remove('hidden');document.getElementById('adminEditor').scrollIntoView({behavior:'smooth',block:'center'});form.elements.name.focus()}
 function cancelProductEdit(){document.getElementById('productForm').reset();document.getElementById('productForm').elements.id.value='';showProductImagePreview('');document.getElementById('adminEditor').classList.add('hidden')}
 
-async function adminLogout(){try{await window.shieldAdminLogout();}catch(error){alert('تعذر تسجيل الخروج: '+(error.message||error))}admin=false;updateAdminUI(false);cancelProductEdit();}
+async async function adminLogout(){try{await window.shieldAdminLogout();}catch(error){alert('تعذر تسجيل الخروج: '+(error.message||error))}admin=false;updateAdminUI(false);cancelProductEdit();}
 
 function closeModal(id){document.getElementById(id).classList.remove('show')}
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));

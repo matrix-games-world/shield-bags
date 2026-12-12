@@ -1260,10 +1260,13 @@ body.dark-mode .heroBox p{color:#f5f5f1!important}
 body.dark-mode .hero-brand-logo{filter:none!important}
 
 
-/* Slightly shorter hero and clearly visible original three product bags */
+/* Hero: compact banner with three dramatically larger original bag photos */
 .heroBox{
- min-height:480px!important;
- padding:105px 24px 28px!important;
+ min-height:455px!important;
+ height:455px!important;
+ padding:26px 20px 0!important;
+ position:relative!important;
+ overflow:hidden!important;
 }
 .heroBox>div:first-child{
  position:relative!important;z-index:7!important;
@@ -1271,38 +1274,42 @@ body.dark-mode .hero-brand-logo{filter:none!important}
 .heroArt{
  position:absolute!important;inset:0!important;
  width:100%!important;height:100%!important;
- z-index:5!important;display:flex!important;
- align-items:stretch!important;justify-content:center!important;
+ z-index:5!important;display:block!important;
  opacity:1!important;transform:none!important;
 }
 .bag-showcase{
  position:absolute!important;left:0!important;right:0!important;
- bottom:0!important;top:auto!important;
- width:100%!important;height:58%!important;min-height:0!important;
+ top:30%!important;bottom:0!important;
+ width:100%!important;height:70%!important;min-height:0!important;
  display:flex!important;align-items:flex-end!important;
  justify-content:center!important;gap:0!important;
- padding:0 4%!important;overflow:visible!important;
+ padding:0!important;overflow:visible!important;
 }
 .bag-showcase img{
  display:block!important;visibility:visible!important;opacity:1!important;
- flex:0 1 36%!important;width:36%!important;height:100%!important;
+ flex:0 0 59%!important;width:59%!important;height:100%!important;
  max-height:none!important;object-fit:contain!important;
- object-position:center bottom!important;padding:0!important;
+ object-position:center bottom!important;padding:0!important;margin:0 0 0 -17%!important;
  filter:drop-shadow(0 13px 12px #0007)!important;
 }
-.bag-showcase img:nth-child(1){transform:translateX(5%) scale(1.12)!important;z-index:1}
-.bag-showcase img:nth-child(2){transform:translateY(-5%) scale(1.18)!important;z-index:2}
-.bag-showcase img:nth-child(3){transform:translateX(-5%) scale(1.12)!important;z-index:1}
+.bag-showcase img:first-child{margin-left:0!important}
+.bag-showcase img:nth-child(1){transform:scale(1.16)!important;z-index:1}
+.bag-showcase img:nth-child(2){transform:translateY(-5%) scale(1.22)!important;z-index:3}
+.bag-showcase img:nth-child(3){transform:scale(1.16)!important;z-index:2}
 .heroArt small{display:none!important}
 @media(max-width:700px){
- .heroBox{min-height:490px!important;padding:22px 14px 14px!important}
+ .heroBox{min-height:445px!important;height:445px!important;padding:18px 10px 0!important}
  .heroBox>div:first-child{grid-column:1!important;grid-row:1!important}
- .hero-brand-logo{width:74px!important;height:60px!important;margin:0 auto 8px!important;align-self:center!important}
- .bag-showcase{height:48%!important;padding:0 1%!important}
- .bag-showcase img{flex:0 1 38%!important;width:38%!important;height:100%!important}
- .bag-showcase img:nth-child(1){transform:translateX(4%) scale(1.12)!important}
- .bag-showcase img:nth-child(2){transform:translateY(-5%) scale(1.16)!important}
- .bag-showcase img:nth-child(3){transform:translateX(-4%) scale(1.12)!important}
+ .hero-brand-logo{width:68px!important;height:54px!important;margin:0 auto 5px!important;align-self:center!important}
+ .heroBox h1{margin:4px 0!important}
+ .heroBox p{margin:3px auto 5px!important}
+ .heroBox .cta{margin-top:4px!important;padding:9px 18px!important}
+ .bag-showcase{top:43%!important;height:57%!important;padding:0!important}
+ .bag-showcase img{flex:0 0 68%!important;width:68%!important;height:100%!important;margin-left:-21%!important}
+ .bag-showcase img:first-child{margin-left:0!important}
+ .bag-showcase img:nth-child(1){transform:scale(1.18)!important}
+ .bag-showcase img:nth-child(2){transform:translateY(-4%) scale(1.24)!important}
+ .bag-showcase img:nth-child(3){transform:scale(1.18)!important}
 }
 
 </style>

@@ -1592,13 +1592,16 @@ function animateProductToCart(product,sourceButton){
  if(img.src){flyer.appendChild(img)}else{const fallback=document.createElement('span');fallback.className='fly-fallback';fallback.textContent='🛍️';flyer.appendChild(fallback)}
  flyer.style.left=(startX-31)+'px';flyer.style.top=(startY-31)+'px';document.body.appendChild(flyer);
  const dx=endX-startX,dy=endY-startY;
+ const centerX=(window.innerWidth/2)-startX,centerY=(window.innerHeight/2)-startY;
  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(reduce){flyer.remove();return}
+ /* Lift the product image to the center, pause briefly, then glide slowly to the cart. */
  const motion=flyer.animate([
-  {transform:'translate(0,0) scale(1)',opacity:1},
-  {transform:'translate('+(dx*.42)+'px,'+(dy*.42-34)+'px) scale(.78)',opacity:1,offset:.48},
-  {transform:'translate('+dx+'px,'+dy+'px) scale(.12)',opacity:.12}
- ],{duration:720,easing:'cubic-bezier(.22,.72,.24,1)',fill:'forwards'});
+  {transform:'translate(0,0) scale(1)',opacity:1,offset:0,easing:'cubic-bezier(.18,.72,.25,1)'},
+  {transform:'translate('+centerX+'px,'+centerY+'px) scale(1.28)',opacity:1,offset:.42,easing:'linear'},
+  {transform:'translate('+centerX+'px,'+centerY+'px) scale(1.28)',opacity:1,offset:.55,easing:'cubic-bezier(.35,0,.2,1)'},
+  {transform:'translate('+dx+'px,'+dy+'px) scale(.12)',opacity:.12,offset:1}
+ ],{duration:4200,easing:'linear',fill:'forwards'});
  motion.onfinish=()=>{flyer.remove();cartButton.classList.remove('cart-fly-to');void cartButton.offsetWidth;cartButton.classList.add('cart-fly-to');if(count){count.classList.remove('cart-count-bump');void count.offsetWidth;count.classList.add('cart-count-bump')}};
 }
 function toggleWish(id){wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];persist();renderProducts()}
@@ -1761,5 +1764,14 @@ document.getElementById('year').textContent=new Date().getFullYear();updateCount
 .heroBox .bag-showcase img:nth-child(1),
 .heroBox .bag-showcase img:nth-child(3){transform:scale(1.08)!important}
 .heroBox .bag-showcase img:nth-child(2){transform:translateY(-8px) scale(1.16)!important}
+</style>
+
+<style id="shield-cart-center-and-slow-fly">
+/* Keep the cart dialog centered in the viewport on phones and desktops. */
+#cartModal.show{display:flex!important;align-items:center!important;justify-content:center!important;padding:16px!important;box-sizing:border-box!important}
+#cartModal>.panel{position:relative!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;margin:auto!important;width:min(620px,calc(100vw - 32px))!important;max-width:620px!important;max-height:calc(100dvh - 32px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;box-sizing:border-box!important}
+@media(max-width:600px){#cartModal>.panel{width:calc(100vw - 24px)!important;max-height:calc(100dvh - 24px)!important;padding:18px!important}}
+.cart-flyer{width:76px!important;height:76px!important;border-radius:18px!important;z-index:100000!important}
+.cart-flyer img{border-radius:12px!important}
 </style>
 </body></html>
